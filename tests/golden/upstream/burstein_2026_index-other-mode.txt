@@ -1,0 +1,12 @@
+=== step 1: --burstein burstein_2026_index.input -c
+exit: 0
+--- stdout
+burstein_2026_index: Round #1
+burstein_2026_index: Round #2
+  Checker pairings        Tournament pairings 
+      6 -   4                  4 -   6
+
+
+
+--- stderr
+

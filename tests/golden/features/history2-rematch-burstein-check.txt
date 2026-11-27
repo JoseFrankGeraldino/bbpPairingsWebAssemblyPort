@@ -12,20 +12,19 @@ No valid pairing exists for round 2.
 --- file in.list
 Round #1
 
-ID	Pts	-	Pref	Sonneborn-Berger	Buchholz score	Buchholz tiebreak	Median score	Median tiebreak	 Cur		
+ID	Pts	-	Pref	C2	C14	C16	 Cur		
 
- 1	1.0	 	  A 	            0.00	          0.00	              0.0	        0.00	            0.0	(2W)		
-
- 2	0.0	 	  A 	            0.00	          0.00	              0.0	        0.00	            0.0	(1B)		
+ 1	0.0	 	  A 	 Y	   	   	(2W)		
+ 2	0.0	 	  A 	 Y	   	   	(1B)		
 
 
 Round #2
 
-ID	Pts	--	Pref	Sonneborn-Berger	Buchholz score	Buchholz tiebreak	Median score	Median tiebreak	Cur		R1	
+ID	Pts	--	Pref	Buchholz	Sonneborn-Berger	Cur		R1	
 
- 1	2.0	 W	 (B)	            0.00	          0.00	              0.0	        0.00	            0.0	   		 2	
+ 1	1.0	 W	 (B)	     0.0	            0.00	   		 2	
 
- 2	0.0	 B	 (W)	            0.00	          0.00	              2.0	        0.00	            0.0	   		 1	
+ 2	0.0	 B	 (W)	     1.0	            0.00	   		 1	
 
 
 BBP Pairings <build info>

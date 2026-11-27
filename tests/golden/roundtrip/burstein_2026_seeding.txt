@@ -1,0 +1,28 @@
+=== step 1: burstein_2026_seeding.input
+exit: 0
+--- stdout
+file: burstein_2026_seeding.input
+read: ok (6 player slots, 0 rounds played, 4 rounds expected)
+system: none in file, Dutch assumed (as with --dutch)
+canonical-write: ok
+canonical-stable: yes
+model-write: 9 input lines, 8 output lines, 8 not reproduced verbatim
+  - 012 Burstein 2026 hand-checked test
+  - XXC white1
+  - 001    1      Player 0001                       2600                             0.0~~~~~~~
+  - 001    2      Player 0002                       2500                             0.0~~~~~~~
+  - 001    3      Player 0003                       2400                             0.0~~~~~~~
+  - 001    4      Player 0004                       2300                             0.0~~~~~~~
+  - 001    5      Player 0005                       2200                             0.0~~~~~~~
+  - 001    6      Player 0006                       2100                             0.0~~~~~~~
+  + ### 012 Burstein 2026 hand-checked test
+  + 001    1      Player 0001                       2600                             0.0    1
+  + 001    2      Player 0002                       2500                             0.0    2
+  + 001    3      Player 0003                       2400                             0.0    3
+  + 001    4      Player 0004                       2300                             0.0    4
+  + 001    5      Player 0005                       2200                             0.0    5
+  + 001    6      Player 0006                       2100                             0.0    6
+model-reread-equal: yes
+
+--- stderr
+

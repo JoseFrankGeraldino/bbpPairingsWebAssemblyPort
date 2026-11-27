@@ -1,0 +1,28 @@
+=== step 1: burstein_2026_index.input
+exit: 0
+--- stdout
+file: burstein_2026_index.input
+read: ok (6 player slots, 2 rounds played, 4 rounds expected)
+system: none in file, Dutch assumed (as with --dutch)
+canonical-write: ok
+canonical-stable: yes
+model-write: 9 input lines, 8 output lines, 8 not reproduced verbatim
+  - 012 Burstein 2026 hand-checked test
+  - XXC white1
+  - 001    1      Player 0001                       2600                             1.5          4 w 1     5 b =
+  - 001    2      Player 0002                       2500                             1.0          5 b 0     3 w 1
+  - 001    3      Player 0003                       2400                             0.5          6 w =     2 b 0
+  - 001    4      Player 0004                       2300                             0.0          1 b 0     6 w 0
+  - 001    5      Player 0005                       2200                             1.5          2 w 1     1 w =
+  - 001    6      Player 0006                       2100                             1.5          3 b =     4 b 1
+  + ### 012 Burstein 2026 hand-checked test
+  + 001    1      Player 0001                       2600                             1.5    1     4 w 1     5 b =
+  + 001    2      Player 0002                       2500                             1.0    4     5 b 0     3 w 1
+  + 001    3      Player 0003                       2400                             0.5    5     6 w =     2 b 0
+  + 001    4      Player 0004                       2300                             0.0    6     1 b 0     6 w 0
+  + 001    5      Player 0005                       2200                             1.5    2     2 w 1     1 w =
+  + 001    6      Player 0006                       2100                             1.5    3     3 b =     4 b 1
+model-reread-equal: yes
+
+--- stderr
+
