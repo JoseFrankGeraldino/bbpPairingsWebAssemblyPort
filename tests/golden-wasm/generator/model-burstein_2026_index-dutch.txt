@@ -1,0 +1,17 @@
+=== step 1: --dutch burstein_2026_index.input -g -o gen.trf -s 7
+exit: 0
+--- stdout
+
+--- stderr
+
+=== step 2: --dutch gen.trf -c
+exit: 0
+--- stdout
+gen: Round #1
+gen: Round #2
+
+
+--- stderr
+
+--- file gen.trf
+012 AutoTest Tournament 7### 012 Burstein 2026 hand-checked testXXR 4001    1      Player 0001                       2600                             1.5    2     4 w =     6 b 1001    2      Player 0002                       2500                             0.5    5     5 b =     3 w 0001    3      Player 0003                       2400                             2.0    1     6 w 1     2 b 1001    4      Player 0004                       2300                             1.0    3     1 b =     5 w =001    5      Player 0005                       2200                             1.0    4     2 w =     4 b =001    6      Player 0006                       2100                             0.0    6     3 b 0     1 w 0
