@@ -1,0 +1,18 @@
+=== step 1: --dutch burstein_2026_c5.input -g -o gen.trf -s 7
+exit: 0
+--- stdout
+
+--- stderr
+
+=== step 2: --dutch gen.trf -c
+exit: 0
+--- stdout
+gen: Round #1
+gen: Round #2
+gen: Round #3
+
+
+--- stderr
+
+--- file gen.trf
+012 AutoTest Tournament 7### 012 AutoTest Tournament 112001    1      Test0001 Player0001               2494                             2.0    3     4 w 1     6 b 1     2 w 0001    2      Test0002 Player0002               2424                             2.5    1     5 b =     3 w 1     1 b 1001    3      Test0003 Player0003               2254                             1.0    4     6 w 0     2 b 0     4 w 1001    4      Test0004 Player0004               2124                             0.0    6     1 b 0     5 w 0     3 b 0001    5      Test0005 Player0005               2076                             2.5    2     2 w =     4 b 1     6 w 1001    6      Test0006 Player0006               1941                             1.0    5     3 b 1     1 w 0     5 b 0092 FIDE_BURSTEINXXR 5

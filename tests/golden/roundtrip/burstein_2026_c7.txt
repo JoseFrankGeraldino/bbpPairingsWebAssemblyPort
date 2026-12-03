@@ -1,0 +1,21 @@
+=== step 1: burstein_2026_c7.input
+exit: 0
+--- stdout
+file: burstein_2026_c7.input
+read: ok (9 player slots, 6 rounds played, 7 rounds expected)
+system: none in file, Dutch assumed (as with --dutch)
+canonical-write: ok
+canonical-stable: yes
+model-write: 12 input lines, 12 output lines, 4 not reproduced verbatim
+  - 012 AutoTest Tournament 65
+  - 001    2      Test0002 Player0002               2527                             3.5    5     6 w =     8 b =     3 w 0  0000 - U     4 b 1     1 b =
+  - 001    3      Test0003 Player0003               2517                             3.5    2     7 b =     4 w =     2 b 1     1 b 0     5 w =     8 w 1
+  - 001    5      Test0005 Player0005               2376                             3.5    3     1 w 0  0000 - U     7 b =     8 w =     3 b =     9 w 1
+  + ### 012 AutoTest Tournament 65
+  + 001    2      Test0002 Player0002               2527                             3.5    2     6 w =     8 b =     3 w 0  0000 - U     4 b 1     1 b =
+  + 001    3      Test0003 Player0003               2517                             3.5    3     7 b =     4 w =     2 b 1     1 b 0     5 w =     8 w 1
+  + 001    5      Test0005 Player0005               2376                             3.5    5     1 w 0  0000 - U     7 b =     8 w =     3 b =     9 w 1
+model-reread-equal: yes
+
+--- stderr
+

@@ -1,0 +1,125 @@
+=== step 1: --burstein gen.trf -c -l check.list
+exit: 0
+--- stdout
+gen: Round #1
+gen: Round #2
+gen: Round #3
+gen: Round #4
+gen: Round #5
+  Checker pairings        Tournament pairings 
+      4 -   7                  6 -   4
+      6 -   0                  7 -   0
+
+gen: Round #6
+
+
+--- stderr
+
+--- file check.list
+Round #1
+
+ID	Pts	-	Pref	C2	C14	C16	  Cur		
+
+ 1	0.0	 	  A 	 Y	   	   	 (5W)		
+ 2	0.0	 	  A 	 Y	   	   	 (6B)		
+ 3	0.0	 	  A 	 Y	   	   	 (7W)		
+ 4	0.0	 	  A 	 Y	   	   	 (8B)		
+ 5	0.0	 	  A 	 Y	   	   	 (1B)		
+ 6	0.0	 	  A 	 Y	   	   	 (2W)		
+ 7	0.0	 	  A 	 Y	   	   	 (3B)		
+ 8	0.0	 	  A 	 Y	   	   	 (4W)		
+ 9	0.0	 	  A 	 Y	   	   	(bye)		
+
+
+Round #2
+
+ID	Pts	--	Pref	C2	C14	C16	  Cur		R1	
+
+ 1	1.0	 W	 (B)	 Y	   	   	 (9B)		 5	
+ 4	1.0	 B	 (W)	 Y	   	   	 (3W)		 8	
+ 9	1.0	  	  A 	 N	  D	   	 (1W)		  	
+
+ 2	0.5	 B	 (W)	 Y	   	   	 (8W)		 6	
+ 3	0.5	 W	 (B)	 Y	   	   	 (4B)		 7	
+ 6	0.5	 W	 (B)	 Y	   	   	 (7B)		 2	
+ 7	0.5	 B	 (W)	 Y	   	   	 (6W)		 3	
+
+ 5	0.0	 B	 (W)	 Y	   	   	(bye)		 1	
+ 8	0.0	 W	 (B)	 Y	   	   	 (2B)		 4	
+
+
+Round #3
+
+ID	Pts	---	Pref	C2	C14	C16	  Cur		R1	R2	
+
+ 1	2.0	 WB	  w 	 Y	   	   	 (4W)		 5	 9	
+ 4	2.0	 BW	  b 	 Y	  D	   	 (1B)		 8	 3	
+
+ 2	1.0	 BW	  b 	 Y	  D	   	 (5B)		 6	 8	
+ 5	1.0	  B	 (W)	 N	  D	   	 (2W)		 1	  	
+ 6	1.0	 WB	  w 	 Y	   	   	 (9W)		 2	 7	
+ 7	1.0	 BW	  b 	 Y	   	   	 (8B)		 3	 6	
+ 9	1.0	  W	 (B)	 N	   	  D	 (6B)		  	 1	
+
+ 3	0.5	 WB	  w 	 Y	  U	   	(bye)		 7	 4	
+ 8	0.5	 WB	  w 	 Y	  U	   	 (7W)		 4	 2	
+
+
+Round #4
+
+ID	Pts	----	Pref	Buchholz	Sonneborn-Berger	  Cur		R1	R2	R3	
+
+ 1	3.0	 WBW	 (B)	     5.0	            5.00	 (7B)		 5	 9	 4	
+
+ 4	2.0	 BWB	 (W)	     5.0	            2.00	 (5W)		 8	 3	 1	
+ 7	2.0	 BWB	 (W)	     3.5	            2.00	 (1W)		 3	 6	 8	
+
+ 5	1.5	  BW	  b 	     6.0	            2.25	 (4B)		 1	  	 2	
+ 9	1.5	  WB	  w 	     6.0	            2.25	 (2B)		  	 1	 6	
+ 3	1.5	  WB	  w 	     5.5	            2.50	 (6W)		 7	 4	  	
+ 6	1.5	 WBW	 (B)	     5.0	            2.50	 (3B)		 2	 7	 9	
+ 2	1.5	 BWB	 (W)	     3.5	            1.75	 (9W)		 6	 8	 5	
+
+ 8	0.5	 WBW	 (B)	     5.5	            0.75	(bye)		 4	 2	 7	
+
+
+Round #5
+
+ID	Pts	-----	Pref	Buchholz	Sonneborn-Berger	  Cur		R1	R2	R3	R4	
+
+ 1	4.0	 WBWB	  w 	     8.0	            8.00	 (2W)		 5	 9	 4	 7	
+
+ 4	3.0	 BWBW	  b 	     9.0	            5.00	 (7W)		 8	 3	 1	 5	
+
+ 2	2.5	 BWBW	  b 	     6.5	            4.00	 (1B)		 6	 8	 5	 9	
+
+ 7	2.0	 BWBW	  b 	     9.5	            3.50	 (4B)		 3	 6	 8	 1	
+ 3	2.0	  WBW	 (B)	     9.0	            4.00	 (9B)		 7	 4	  	 6	
+ 6	2.0	 WBWB	  w 	     8.0	            4.00	(bye)		 2	 7	 9	 3	
+
+ 5	1.5	  BWB	 (W)	    11.0	            2.75	 (8W)		 1	  	 2	 4	
+ 9	1.5	  WBB	  W 	    10.0	            2.50	 (3W)		  	 1	 6	 2	
+ 8	1.5	  WBW	 (B)	     9.0	            2.75	 (5B)		 4	 2	 7	  	
+
+
+Round #6
+
+ID	Pts	------	Pref	Buchholz	Sonneborn-Berger	  Cur		R1	R2	R3	R4	R5	
+
+ 1	4.5	 WBWBW	 (B)	    13.0	           11.50	 (3B)		 5	 9	 4	 7	 2	
+
+ 4	3.5	 BWBWB	 (W)	    14.0	            8.25	 (2W)		 8	 3	 1	 5	 6	
+
+ 7	3.0	  BWBW	  b 	    15.0	            7.75	 (5B)		 3	 6	 8	 1	  	
+ 3	3.0	  WBWB	  w 	    13.5	            7.25	 (1W)		 7	 4	  	 6	 9	
+ 2	3.0	 BWBWB	 (W)	    12.5	            7.00	 (4B)		 6	 8	 5	 9	 1	
+
+ 6	2.5	 WBWBW	 (B)	    14.0	            7.00	(bye)		 2	 7	 9	 3	 4	
+
+ 5	2.0	  BWBW	  b 	    15.0	            4.50	 (7W)		 1	  	 2	 4	 8	
+ 8	2.0	  WBWB	  w 	    13.5	            4.50	 (9W)		 4	 2	 7	  	 5	
+
+ 9	1.5	  WBBW	  b 	    14.5	            2.75	 (8B)		  	 1	 6	 2	 3	
+
+
+BBP Pairings <build info>

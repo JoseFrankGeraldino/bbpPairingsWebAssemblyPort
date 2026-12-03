@@ -1,0 +1,21 @@
+=== step 1: burstein_2026_c8.input
+exit: 0
+--- stdout
+file: burstein_2026_c8.input
+read: ok (8 player slots, 5 rounds played, 7 rounds expected)
+system: none in file, Dutch assumed (as with --dutch)
+canonical-write: ok
+canonical-stable: yes
+model-write: 11 input lines, 11 output lines, 4 not reproduced verbatim
+  - 012 AutoTest Tournament 2
+  - 001    4      Test0004 Player0004               2171                             2.0    3     8 w 0     6 b =     5 w =     3 b 0     7 b 1
+  - 001    6      Test0006 Player0006               2165                             3.0    4     2 b =     4 w =     7 b =     8 w 1     1 w =
+  - 001    8      Test0008 Player0008               2123                             3.0    5     4 b 1     2 w =     1 w =     6 b 0     3 w 1
+  + ### 012 AutoTest Tournament 2
+  + 001    4      Test0004 Player0004               2171                             2.0    5     8 w 0     6 b =     5 w =     3 b 0     7 b 1
+  + 001    6      Test0006 Player0006               2165                             3.0    3     2 b =     4 w =     7 b =     8 w 1     1 w =
+  + 001    8      Test0008 Player0008               2123                             3.0    4     4 b 1     2 w =     1 w =     6 b 0     3 w 1
+model-reread-equal: yes
+
+--- stderr
+

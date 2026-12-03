@@ -1,0 +1,13 @@
+=== step 1: --burstein burstein_2026_order.input -p out.txt
+exit: 0
+--- stdout
+
+--- stderr
+
+--- file out.txt
+4
+4 2
+1 7
+3 6
+5 8
+

@@ -71,7 +71,7 @@ packages".
 | Submodule | `third_party/bbpPairings` |
 | Fork (the source we build) | https://github.com/JoseFrankGeraldino/bbpPairings |
 | Branch | `master` (the first six fixes below were merged by fork PR #1, merge commit `b4db98e`; the last two were committed on `master`) |
-| Pinned commit | **`a23c55c21ffe3c461d0fe8726c9db75bac60b5c7`** (`a23c55c`) = baseline + 8 fix commits, the Burstein system of the 2026 Handbook (`4c60022`) and the Baku GA fix (`a23c55c`) (see "Engine fixes in the fork") |
+| Pinned commit | **`8060832acf13c6b4624f9cc771ad6de6a3f7a1db`** (`8060832`) = baseline + 8 fix commits, the Burstein system of the 2026 Handbook (`4c60022`, brackets by criteria C4 to C8 in `8060832`) and the Baku GA fix (`a23c55c`) (see "Engine fixes in the fork") |
 | Baseline | `8f9e3c5` = upstream `master`, tagged **`v6.0.0-lessader.1`** in the fork; golden files were first recorded there |
 | Upstream | https://github.com/BieremaBoyzProgramming/bbpPairings |
 | Upstream base | tag **v6.0.0** + 5 commits (TRF-26 fixes: line 162 absence points, 2026 tournament type codes) |
@@ -256,6 +256,7 @@ it), then pinned here:
 | `7462281` | Burstein kept an iterator past the bye player across `erase`; the re-insert was UB: with libstdc++ the checklist listed a player twice and left the bye player out, with libc++ (WebAssembly) the run aborted ("memory access out of bounds", as reported on upstream PR #31) | `samples/*/burstein-pair-file-checklist`, `upstream/burstein_bye_checklist-*` |
 | `1b3c79f` | the limits configuration did not compile with clang (`-Wtautological-constant-out-of-range-compare` on a size guard) | `limits` group on WebAssembly (the build itself) |
 | `a23c55c` | Baku acceleration put the first half of the players, rounded up, into GA; C.04.7 Article 1.2 (from 1 February 2026) rounds up to an even number (2 * Q, Q = players / 4 rounded up), so 9 or 10 players paired wrongly | `upstream/baku_group_a_even-*`, `upstream/baku_group_a_odd-*` |
+| `8060832` | Burstein brackets kept the matching structure of the old rules (at most one floater per scoregroup, scoregroups merged); C.04.4.2 (from 1 February 2026) pairs each bracket by [C4] to [C8] and the order of Article 4 | `upstream/burstein_2026_c5-*`, `_c6-*`, `_c7-*`, `_c8-*`, `_order-*` |
 
 ## Known engine limitations (not fixed)
 

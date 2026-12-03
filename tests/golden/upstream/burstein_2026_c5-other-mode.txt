@@ -1,0 +1,10 @@
+=== step 1: --burstein burstein_2026_c5.input -c
+exit: 0
+--- stdout
+burstein_2026_c5: Round #1
+burstein_2026_c5: Round #2
+burstein_2026_c5: Round #3
+
+
+--- stderr
+
