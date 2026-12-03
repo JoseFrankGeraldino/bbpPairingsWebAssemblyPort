@@ -71,7 +71,7 @@ packages".
 | Submodule | `third_party/bbpPairings` |
 | Fork (the source we build) | https://github.com/JoseFrankGeraldino/bbpPairings |
 | Branch | `master` (the first six fixes below were merged by fork PR #1, merge commit `b4db98e`; the last two were committed on `master`) |
-| Pinned commit | **`1b3c79fac8ae82af1ab32dba8c5161bdd702372a`** (`1b3c79f`) = baseline + 8 fix commits (see "Engine fixes in the fork") |
+| Pinned commit | **`a23c55c21ffe3c461d0fe8726c9db75bac60b5c7`** (`a23c55c`) = baseline + 8 fix commits, the Burstein system of the 2026 Handbook (`4c60022`) and the Baku GA fix (`a23c55c`) (see "Engine fixes in the fork") |
 | Baseline | `8f9e3c5` = upstream `master`, tagged **`v6.0.0-lessader.1`** in the fork; golden files were first recorded there |
 | Upstream | https://github.com/BieremaBoyzProgramming/bbpPairings |
 | Upstream base | tag **v6.0.0** + 5 commits (TRF-26 fixes: line 162 absence points, 2026 tournament type codes) |
@@ -255,6 +255,7 @@ it), then pinned here:
 | `0ee9df7` | limit messages for types narrower than `int` (`toString(~T{ })` = `toString(-1)`) looped forever | `limits/rating-beyond-type` |
 | `7462281` | Burstein kept an iterator past the bye player across `erase`; the re-insert was UB: with libstdc++ the checklist listed a player twice and left the bye player out, with libc++ (WebAssembly) the run aborted ("memory access out of bounds", as reported on upstream PR #31) | `samples/*/burstein-pair-file-checklist`, `upstream/burstein_bye_checklist-*` |
 | `1b3c79f` | the limits configuration did not compile with clang (`-Wtautological-constant-out-of-range-compare` on a size guard) | `limits` group on WebAssembly (the build itself) |
+| `a23c55c` | Baku acceleration put the first half of the players, rounded up, into GA; C.04.7 Article 1.2 (from 1 February 2026) rounds up to an even number (2 * Q, Q = players / 4 rounded up), so 9 or 10 players paired wrongly | `upstream/baku_group_a_even-*`, `upstream/baku_group_a_odd-*` |
 
 ## Known engine limitations (not fixed)
 

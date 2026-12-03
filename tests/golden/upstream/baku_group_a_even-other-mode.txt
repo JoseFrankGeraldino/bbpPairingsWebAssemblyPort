@@ -1,0 +1,7 @@
+=== step 1: --dutch baku_group_a_even.input -c
+exit: 0
+--- stdout
+
+
+--- stderr
+

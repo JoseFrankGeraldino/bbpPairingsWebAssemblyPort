@@ -1,0 +1,14 @@
+=== step 1: --dutch baku_group_a_odd.input -p out.txt
+exit: 0
+--- stdout
+
+--- stderr
+
+--- file out.txt
+5
+1 4
+5 2
+3 6
+7 8
+9 0
+

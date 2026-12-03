@@ -1,0 +1,15 @@
+=== step 1: --dutch baku_group_a_odd.input -g -o gen.trf -s 7
+exit: 0
+--- stdout
+
+--- stderr
+
+=== step 2: --dutch gen.trf -c
+exit: 0
+--- stdout
+
+
+--- stderr
+
+--- file gen.trf
+012 AutoTest Tournament 7### 012 Baku GA with 9 players192 FIDE_DUTCH_2026_BAKUXXR 9001    1      Player 0001                       2600                             0.0    1001    2      Player 0002                       2550                             0.0    2001    3      Player 0003                       2500                             0.0    3001    4      Player 0004                       2450                             0.0    4001    5      Player 0005                       2400                             0.0    5001    6      Player 0006                       2350                             0.0    6001    7      Player 0007                       2300                             0.0    7001    8      Player 0008                       2250                             0.0    8001    9      Player 0009                       2200                             0.0    9
