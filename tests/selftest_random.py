@@ -14,7 +14,9 @@ on our own tools before any application, with our random tournament generator
               engine and compares it with the file), the WebAssembly build
               (the engine the browser runs) and, optionally, the binary of the
               published download (boardembark-pairings); the three must give
-              the same exit status and the same output on every file
+              the same exit status and the same output on every file (the
+              published download is compared by verdict only: an older
+              package may print less and exit 0 where the new builds exit 1)
   tie-breaks  our tie-break tool against FIDE's Gacrux (the reference, pinned
               commit): the full individual list of the TRF-26 "Mandatory
               Tie-Breaks", the same for the previous round, and a typical
@@ -61,7 +63,12 @@ import tiebreak_compare as tbc  # noqa: E402  (tests/tiebreak_compare.py)
 TIMEOUT_SECONDS = 600
 NO_VALID_PAIRING = b"No valid pairing exists"
 # What the checker prints when the file's pairings differ from the engine's.
-CHECK_FAILED_MARKERS = (b"Checker pairings", NO_VALID_PAIRING)
+# Builds from 0.2.3 on also exit 1 and print "Result: INCONSISTENT"; the
+# shipped 0.2.2 download exited 0, so the text stays the signal for it.
+CHECK_FAILED_MARKERS = (b"Checker pairings", NO_VALID_PAIRING, b"INCONSISTENT")
+# Builds whose output may differ from the current ones (the published download
+# is an older package): only their verdict is compared, not exit and text.
+VERDICT_ONLY = ("shipped",)
 
 # Tie-break variants run on every tournament (see tiebreak_compare.VARIANTS).
 TIEBREAK_VARIANTS = ("mandatory", "intermediate", "check")
@@ -187,7 +194,11 @@ def run_index(index: int, context: dict) -> dict:
                 )
             )
         for name, output in outputs.items():
-            if name != "native" and output != reference:
+            if name in VERDICT_ONLY:
+                same = check_reports_problem(output) == check_reports_problem(reference)
+            else:
+                same = output == reference
+            if name != "native" and not same:
                 result["issues"].append(
                     (
                         "candidate engine",
