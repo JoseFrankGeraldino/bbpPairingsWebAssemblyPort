@@ -114,7 +114,7 @@ LIMITS_VARS := engine_comparison=no optimize=no \
 	max_players=40 max_points=99 max_rating=255 max_rounds=9
 
 .PHONY: native native-limits tools tiebreak gacrux test test-engine \
-	test-tiebreak coverage coverage-build coverage-run coverage-report dist \
+	test-tiebreak selftest coverage coverage-build coverage-run coverage-report dist \
 	golden-record clean check-submodule wasm wasm-toolchain wasm-node \
 	wasm-limits wasm-tools wasm-tiebreak wasm-web test-wasm \
 	test-wasm-engine test-wasm-tiebreak test-wasm-bridge dist-wasm \
@@ -229,6 +229,16 @@ test-tiebreak: $(TIEBREAK_TEST_DEPS)
 	$(PYTHON) tests/tiebreak_compare.py --tool $(TIEBREAK) \
 		--gacrux $(GACRUX_DIR)/gacrux --engine $(ENGINE) \
 		--count $(BBP_TIEBREAK_COUNT)
+
+# TEC Manual 3.9.4 self-test: random tournaments through every pairing checker
+# and against Gacrux (tests/selftest_random.py). SELFTEST_COUNT=50000 is the
+# size TEC uses; the report goes to build/selftest. Not part of make test.
+SELFTEST_COUNT ?= 50000
+selftest: $(TIEBREAK_TEST_DEPS) wasm-node
+	$(WASM_ENV) $(PYTHON) tests/selftest_random.py --engine $(ENGINE) \
+		--wasm build/wasm/bbpPairings --tool $(TIEBREAK) \
+		--gacrux $(GACRUX_DIR)/gacrux --count $(SELFTEST_COUNT) \
+		$(SELFTEST_ARGS)
 
 # --- coverage -------------------------------------------------------------------
 # Instrumented builds through the engine's own Makefile: optimize=no (drops -O3
