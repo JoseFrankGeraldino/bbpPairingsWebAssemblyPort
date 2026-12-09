@@ -313,6 +313,11 @@ def error_cases(fixtures) -> list[dict]:
         ("points-not-a-number", "PointsForWin=x\n", (3,)),
         ("score-overflow", "PlayersNumber=10\nRoundsNumber=9\nPointsForWin=999.9\nPointsForPAB=999.9\n", (4,)),
         ("rounds-out-of-range", "RoundsNumber=99999999999999999999999\n", (4,)),
+        ("acceleration-unknown", "Acceleration=Swiss\n", (3,)),
+        ("acceleration-baku-point-system", "Acceleration=Baku\nPointsForDraw=0.3\n", (3,)),
+        ("tie-breaks-blank", "TieBreaks= \n", (3,)),
+        ("tie-breaks-invalid-character", "TieBreaks=BH;SB\n", (3,)),
+        ("tie-breaks-too-long", "TieBreaks=" + "PTS " * 31 + "\n", (3,)),
     ]
     for name, content, exit in config_errors:
         cases.append(case("generator-config-" + name,

@@ -1,0 +1,145 @@
+=== step 1: --dutch -g tie-breaks-14-players-5-rounds.cfg -o gen.trf -s 20261108 -l
+exit: 0
+--- stdout
+
+--- stderr
+
+=== step 2: --dutch gen.trf -c
+exit: 0
+--- stdout
+gen: Round #1
+  Result: consistent
+gen: Round #2
+  Result: consistent
+gen: Round #3
+  Result: consistent
+gen: Round #4
+  Result: consistent
+gen: Round #5
+  Result: consistent
+gen: CONSISTENT, 5 of 5 rounds match the checker.
+
+
+--- stderr
+
+--- file gen.list
+Round #1.
+
+ID	Pts	-	Pref	C2	C14	C16	  Cur		
+
+ 1	0.0	 	  A 	 Y	   	   	 (8W)		
+ 2	0.0	 	  A 	 Y	   	   	 (9B)		
+ 3	0.0	 	  A 	 Y	   	   	(10W)		
+ 4	0.0	 	  A 	 Y	   	   	(11B)		
+ 5	0.0	 	  A 	 Y	   	   	(12W)		
+ 6	0.0	 	  A 	 Y	   	   	(13B)		
+ 7	0.0	 	  A 	 Y	   	   	(14W)		
+ 8	0.0	 	  A 	 Y	   	   	 (1B)		
+ 9	0.0	 	  A 	 Y	   	   	 (2W)		
+10	0.0	 	  A 	 Y	   	   	 (3B)		
+11	0.0	 	  A 	 Y	   	   	 (4W)		
+12	0.0	 	  A 	 Y	   	   	 (5B)		
+13	0.0	 	  A 	 Y	   	   	 (6W)		
+14	0.0	 	  A 	 Y	   	   	 (7B)		
+
+
+Round #2.
+
+ID	Pts	--	Pref	C2	C14	C16	  Cur		R1	
+
+ 1	1.0	 W	 (B)	 Y	   	   	 (4B)		 8	
+ 2	1.0	 B	 (W)	 Y	   	   	 (3W)		 9	
+ 3	1.0	 W	 (B)	 Y	   	   	 (2B)		10	
+ 4	1.0	 B	 (W)	 Y	   	   	 (1W)		11	
+ 5	1.0	 W	 (B)	 Y	   	   	 (6B)		12	
+
+ 6	0.5	 B	 (W)	 Y	   	   	 (5W)		13	
+ 7	0.5	 W	 (B)	 Y	   	   	 (8B)		14	
+13	0.5	 W	 (B)	 Y	   	   	(14B)		 6	
+14	0.5	 B	 (W)	 Y	   	   	(13W)		 7	
+
+ 8	0.0	 B	 (W)	 Y	   	   	 (7W)		 1	
+ 9	0.0	 W	 (B)	 Y	   	   	(12B)		 2	
+10	0.0	 B	 (W)	 Y	   	   	(11W)		 3	
+11	0.0	 W	 (B)	 Y	   	   	(10B)		 4	
+12	0.0	 B	 (W)	 Y	   	   	 (9W)		 5	
+
+
+Round #3.
+
+ID	Pts	---	Pref	C2	C14	C16	  Cur		R1	R2	
+
+ 1	2.0	 WB	  w 	 Y	   	   	 (3W)		 8	 4	
+ 3	2.0	 WB	  w 	 Y	   	   	 (1B)		10	 2	
+
+ 6	1.5	 BW	  b 	 Y	  U	   	 (7B)		13	 5	
+ 7	1.5	 WB	  w 	 Y	  D	   	 (6W)		14	 8	
+14	1.5	 BW	  b 	 Y	   	   	 (2B)		 7	13	
+
+ 2	1.0	 BW	  b 	 Y	   	   	(14W)		 9	 3	
+ 4	1.0	 BW	  b 	 Y	   	   	 (5B)		11	 1	
+ 5	1.0	 WB	  w 	 Y	  D	   	 (4W)		12	 6	
+12	1.0	 BW	  b 	 Y	   	   	(11B)		 5	 9	
+
+10	0.5	 BW	  b 	 Y	   	   	(13B)		 3	11	
+11	0.5	 WB	  w 	 Y	   	   	(12W)		 4	10	
+13	0.5	 WB	  w 	 Y	   	   	(10W)		 6	14	
+
+ 8	0.0	 BW	  b 	 Y	  U	   	 (9B)		 1	 7	
+ 9	0.0	 WB	  w 	 Y	   	   	 (8W)		 2	12	
+
+
+Round #4.
+
+ID	Pts	----	Pref	C2	C14	C16	  Cur		R1	R2	R3	
+
+ 3	3.0	 WBB	  W 	 Y	   	   	 (6W)		10	 2	 1	
+
+ 6	2.5	 BWB	 (W)	 Y	   	  U	 (3B)		13	 5	 7	
+
+ 1	2.0	 WBW	 (B)	 Y	   	   	 (5B)		 8	 4	 3	
+ 2	2.0	 BWW	  B 	 Y	  U	   	(10B)		 9	 3	14	
+ 5	2.0	 WBW	 (B)	 Y	   	  D	 (1W)		12	 6	 4	
+
+ 7	1.5	 WBW	 (B)	 Y	   	  D	(11B)		14	 8	 6	
+10	1.5	 BWB	 (W)	 Y	   	   	 (2W)		 3	11	13	
+11	1.5	  WB	  w 	 N	  D	   	 (7W)		 4	10	  	
+14	1.5	 BWB	 (W)	 Y	  D	   	(12W)		 7	13	 2	
+
+ 4	1.0	 BWB	 (W)	 Y	   	   	 (8W)		11	 1	 5	
+ 8	1.0	  BW	  b 	 N	  D	  U	 (4B)		 1	 7	  	
+12	1.0	  BW	  b 	 Y	   	   	(14B)		 5	 9	  	
+
+13	0.5	 WBW	 (B)	 Y	   	   	 (9B)		 6	14	10	
+
+ 9	0.0	  WB	  w 	 Y	   	   	(13W)		 2	12	  	
+
+
+Round #5.
+
+ID	Pts	-----	Pref	C2	C14	C16	  Cur		R1	R2	R3	R4	
+
+ 1	3.0	 WBWB	  w 	 Y	   	   	 (2W)		 8	 4	 3	 5	
+ 2	3.0	 BWWB	  w 	 Y	  D	  U	 (1B)		 9	 3	14	10	
+ 3	3.0	  WBB	  W 	 Y	   	   	 (6W)		10	 2	 1	  	
+
+ 6	2.5	  BWB	 (W)	 Y	   	   	 (3B)		13	 5	 7	  	
+ 7	2.5	 WBWB	  w 	 Y	   	   	 (5W)		14	 8	 6	11	
+
+ 4	2.0	 BWBW	  b 	 Y	   	   	(12B)		11	 1	 5	 8	
+ 5	2.0	 WBWW	  B 	 Y	   	   	 (7B)		12	 6	 4	 1	
+12	2.0	  BWB	 (W)	 Y	  U	   	 (4W)		 5	 9	  	14	
+
+10	1.5	 BWBW	  b 	 Y	  U	   	(14B)		 3	11	13	 2	
+11	1.5	  WBW	 (B)	 N	   	  D	(13B)		 4	10	  	 7	
+14	1.5	 BWBW	  b 	 Y	  D	  D	(10W)		 7	13	 2	12	
+
+ 8	1.0	  BWB	 (W)	 N	   	  D	 (9W)		 1	 7	  	 4	
+13	1.0	 WBWB	  w 	 Y	  D	   	(11W)		 6	14	10	 9	
+
+ 9	0.5	  WBW	 (B)	 Y	  U	   	 (8B)		 2	12	  	13	
+
+
+BBP Pairings <build info>
+--- file gen.trf
+012 AutoTest Tournament 20261108001    1      Test0001 Player0001               2615                             3.0    4     8 w 1     4 b 1     3 w 0     5 b 1     2 w 0001    2      Test0002 Player0002               2602                             4.0    1     9 b 1     3 w 0    14 w 1    10 b 1     1 b 1001    3      Test0003 Player0003               2586                             4.0    2    10 w 1     2 b 1     1 b 1     6 w -     6 w 1001    4      Test0004 Player0004               2341                             3.0    5    11 b 1     1 w 0     5 b 0     8 w 1    12 b 1001    5      Test0005 Player0005               2295                             2.0    9    12 w 1     6 b 0     4 w 1     1 w 0     7 b 0001    6      Test0006 Player0006               2290                             2.5    6    13 b =     5 w 1     7 b 1     3 b -     3 b 0001    7      Test0007 Player0007               2168                             3.5    3    14 w =     8 b 1     6 w 0    11 b 1     5 w 1001    8      Test0008 Player0008               2098                             2.0   10     1 b 0     7 w 0     9 b +     4 b 0     9 w 1001    9      Test0009 Player0009               1857                             0.5   14     2 w 0    12 b 0     8 w -    13 w =     8 b 0001   10      Test0010 Player0010               1831                             1.5   12     3 b 0    11 w =    13 b 1     2 w 0    14 b 0001   11      Test0011 Player0011               1818                             2.5    7     4 w 0    10 b =    12 w +     7 w 0    13 b 1001   12      Test0012 Player0012               1774                             2.0   11     5 b 0     9 w 1    11 b -    14 b 1     4 w 0001   13      Test0013 Player0013               1758                             1.0   13     6 w =    14 b 0    10 w 0     9 b =    11 w 0001   14      Test0014 Player0014               1757                             2.5    8     7 b =    13 w 1     2 b 0    12 w 0    10 w 1092 FIDE_DUTCH_2025202 PTS BH/C1 BH SB DE

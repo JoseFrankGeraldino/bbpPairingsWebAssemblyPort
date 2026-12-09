@@ -258,6 +258,36 @@ it), then pinned here:
 | `a23c55c` | Baku acceleration put the first half of the players, rounded up, into GA; C.04.7 Article 1.2 (from 1 February 2026) rounds up to an even number (2 * Q, Q = players / 4 rounded up), so 9 or 10 players paired wrongly | `upstream/baku_group_a_even-*`, `upstream/baku_group_a_odd-*` |
 | `8060832` | Burstein brackets kept the matching structure of the old rules (at most one floater per scoregroup, scoregroups merged); C.04.4.2 (from 1 February 2026) pairs each bracket by [C4] to [C8] and the order of Article 4 | `upstream/burstein_2026_c5-*`, `_c6-*`, `_c7-*`, `_c8-*`, `_order-*` |
 
+## Random tournament generator (RTG) parameters
+
+`bbpPairings --dutch -g <config> -o <trf> [-s <seed>]` (the shipped
+`boardembark-pairings`) generates one tournament per run and writes a TRF the
+checkers read (story 2793, TEC Manual 3.9.4). Configuration keys, one
+`Key=value` per line:
+
+| Key | Meaning |
+|---|---|
+| `PlayersNumber`, `RoundsNumber` | size of the tournament |
+| `DrawPercentage`, `ForfeitRate`, `RetiredRate`, `HalfPointByeRate` | draws and unplayed games: forfeits, retirements and half-point byes |
+| `HighestRating`, `LowestRating` | rating range |
+| `PointsForWin`, `PointsForDraw`, `PointsForLoss`, `PointsForZPB`, `PointsForForfeitLoss`, `PointsForPAB` | point system |
+| `Acceleration=Baku` or `None` | Baku acceleration method (C.04.7); record 192 names it (`FIDE_DUTCH_2026_BAKU`, `FIDE_BURSTEIN_BAKU`); a point system where a win is not two draws and a loss zero is refused (exit 3) |
+| `TieBreaks=PTS BH SB` | descriptors written as record 202 (up to 120 characters of letters, digits and `/ : . _ - ,`); the engine only records them |
+
+Not offered: teams (the product has no team Swiss).
+
+Results follow a rating model: the expected score of the stronger player is
+the normal distribution function of `rating difference * 7 / 2000` (a standard
+deviation of about 286 points): 0.64 at 100, 0.76 at 200, 0.85 at 300 and 0.92
+at 400 points, close to the FIDE rating table that the TEC Manual recommends
+following (3.9.4: results "somewhat respect" it). The table itself is not read.
+
+The rank column of a generated file is the order of points and pairing number.
+With `TieBreaks` it is therefore not the order of the declared tie-breaks:
+`tiebreak -i <trf> -c` on such a file reports the players whose rank they
+change, and the table of the tool (without `-c`) gives the computed ranks.
+Writing the tie-break ranks into the generated file is story 2804.
+
 ## Checker report and exit codes (`-c`)
 
 The fork's checker (`bbpPairings --dutch <trf> -c`) prints one block per round

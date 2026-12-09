@@ -1,0 +1,145 @@
+=== step 1: --burstein -g tie-breaks-14-players-5-rounds.cfg -o gen.trf -s 20261108 -l
+exit: 0
+--- stdout
+
+--- stderr
+
+=== step 2: --burstein gen.trf -c
+exit: 0
+--- stdout
+gen: Round #1
+  Result: consistent
+gen: Round #2
+  Result: consistent
+gen: Round #3
+  Result: consistent
+gen: Round #4
+  Result: consistent
+gen: Round #5
+  Result: consistent
+gen: CONSISTENT, 5 of 5 rounds match the checker.
+
+
+--- stderr
+
+--- file gen.list
+Round #1.
+
+ID	Pts	-	Pref	C2	C14	C16	  Cur		
+
+ 1	0.0	 	  A 	 Y	   	   	 (8B)		
+ 2	0.0	 	  A 	 Y	   	   	 (9W)		
+ 3	0.0	 	  A 	 Y	   	   	(10B)		
+ 4	0.0	 	  A 	 Y	   	   	(11W)		
+ 5	0.0	 	  A 	 Y	   	   	(12B)		
+ 6	0.0	 	  A 	 Y	   	   	(13W)		
+ 7	0.0	 	  A 	 Y	   	   	(14B)		
+ 8	0.0	 	  A 	 Y	   	   	 (1W)		
+ 9	0.0	 	  A 	 Y	   	   	 (2B)		
+10	0.0	 	  A 	 Y	   	   	 (3W)		
+11	0.0	 	  A 	 Y	   	   	 (4B)		
+12	0.0	 	  A 	 Y	   	   	 (5W)		
+13	0.0	 	  A 	 Y	   	   	 (6B)		
+14	0.0	 	  A 	 Y	   	   	 (7W)		
+
+
+Round #2.
+
+ID	Pts	--	Pref	C2	C14	C16	  Cur		R1	
+
+ 1	1.0	 B	 (W)	 Y	   	   	 (5W)		 8	
+ 2	1.0	 W	 (B)	 Y	   	   	 (7B)		 9	
+ 3	1.0	 B	 (W)	 Y	   	   	 (6W)		10	
+ 5	1.0	 B	 (W)	 Y	   	   	 (1B)		12	
+ 6	1.0	  	  A 	 N	  D	   	 (3B)		  	
+ 7	1.0	 B	 (W)	 Y	   	   	 (2W)		14	
+
+ 4	0.5	 W	 (B)	 Y	   	   	 (8B)		11	
+11	0.5	 B	 (W)	 Y	   	   	(10W)		 4	
+
+ 8	0.0	 W	 (B)	 Y	   	   	 (4W)		 1	
+ 9	0.0	 B	 (W)	 Y	   	   	(14W)		 2	
+10	0.0	 W	 (B)	 Y	   	   	(11B)		 3	
+12	0.0	 W	 (B)	 Y	   	   	(13B)		 5	
+13	0.0	  	  A 	 Y	   	   	(12W)		  	
+14	0.0	 W	 (B)	 Y	   	   	 (9B)		 7	
+
+
+Round #3.
+
+ID	Pts	---	Pref	Buchholz	Sonneborn-Berger	  Cur		R1	R2	
+
+ 2	2.0	 WB	  w 	     2.0	            2.00	 (1W)		 9	 7	
+ 1	2.0	 BW	  b 	     1.0	            1.00	 (2B)		 8	 5	
+
+ 6	1.5	  B	 (W)	     3.0	            2.25	(13W)		  	 3	
+ 3	1.5	 BW	  b 	     2.5	            1.75	 (4B)		10	 6	
+ 4	1.5	 WB	  w 	     0.5	            0.25	 (3W)		11	 8	
+
+10	1.0	 WB	  w 	     2.0	            0.50	 (9W)		 3	11	
+ 5	1.0	 BB	  W 	     2.0	            0.00	 (7W)		12	 1	
+ 7	1.0	 BW	  b 	     2.0	            0.00	 (5B)		14	 2	
+ 9	1.0	 BW	  b 	     2.0	            0.00	(10B)		 2	14	
+13	1.0	  W	 (B)	     1.0	            0.00	 (6B)		  	12	
+
+11	0.5	 BW	  b 	     2.5	            0.75	(12B)		 4	10	
+
+ 8	0.0	 WW	  B 	     3.5	            0.00	(14B)		 1	 4	
+12	0.0	 WB	  w 	     2.0	            0.00	(11W)		 5	13	
+14	0.0	 WB	  w 	     2.0	            0.00	 (8W)		 7	 9	
+
+
+Round #4.
+
+ID	Pts	----	Pref	Buchholz	Sonneborn-Berger	  Cur		R1	R2	R3	
+
+ 2	3.0	 WBW	 (B)	     5.0	            5.00	 (4B)		 9	 7	 1	
+
+ 4	2.5	  WB	  w 	     5.0	            4.25	 (2W)		11	 8	  	
+ 6	2.5	  BW	  b 	     5.0	            4.25	 (7B)		  	 3	13	
+
+ 1	2.0	 BWB	 (W)	     5.0	            2.00	(10W)		 8	 5	 2	
+10	2.0	 WBW	 (B)	     4.0	            2.50	 (1B)		 3	11	 9	
+ 7	2.0	 BWB	 (W)	     4.0	            1.00	 (6W)		14	 2	 5	
+
+ 3	1.5	  BW	  b 	     6.0	            3.25	(11B)		10	 6	  	
+11	1.5	 BWB	 (W)	     4.5	            1.25	 (3W)		 4	10	12	
+
+ 9	1.0	 BWB	 (W)	     5.0	            0.00	(13W)		 2	14	10	
+ 8	1.0	 WWB	 (B)	     4.5	            0.00	 (5B)		 1	 4	14	
+ 5	1.0	 BBW	 (W)	     4.0	            0.00	 (8W)		12	 1	 7	
+13	1.0	  WB	  w 	     3.5	            0.00	 (9B)		  	12	 6	
+
+14	0.0	 WBW	 (B)	     4.0	            0.00	(12B)		 7	 9	 8	
+12	0.0	 WBW	 (B)	     3.5	            0.00	(14W)		 5	13	11	
+
+
+Round #5.
+
+ID	Pts	-----	Pref	Buchholz	Sonneborn-Berger	  Cur		R1	R2	R3	R4	
+
+ 4	3.5	  WBW	 (B)	     9.0	            8.25	 (1B)		11	 8	  	 2	
+
+ 2	3.0	 WBWB	  w 	    11.5	            8.00	 (6B)		 9	 7	 1	 4	
+ 1	3.0	  BWB	 (W)	     9.0	            6.00	 (4W)		 8	 5	 2	  	
+ 7	3.0	 BWBW	  b 	     7.5	            4.50	 (3B)		14	 2	 5	 6	
+
+ 6	2.5	  BWB	 (W)	     9.0	            4.75	 (2W)		  	 3	13	 7	
+ 3	2.5	  BWB	 (W)	     8.5	            4.75	 (7W)		10	 6	  	11	
+
+10	2.0	  WBW	 (B)	     8.0	            3.50	 (5W)		 3	11	 9	  	
+ 5	2.0	 BBWW	  B 	     8.0	            2.00	(10B)		12	 1	 7	 8	
+ 9	2.0	 BWBW	  b 	     6.0	            1.00	(11W)		 2	14	10	13	
+
+11	1.5	 BWBW	  b 	     9.0	            2.75	 (9B)		 4	10	12	 3	
+
+ 8	1.0	 WWBB	  W 	     8.5	            0.00	(12W)		 1	 4	14	 5	
+13	1.0	  WBB	  W 	     6.5	            1.00	(14W)		  	12	 6	 9	
+12	1.0	 WBWW	  B 	     4.5	            0.00	 (8B)		 5	13	11	14	
+
+14	0.0	 WBWB	  w 	     7.0	            0.00	(13B)		 7	 9	 8	12	
+
+
+BBP Pairings <build info>
+--- file gen.trf
+012 AutoTest Tournament 20261108001    1      Test0001 Player0001               2651                             4.0    1     8 b 1     5 w 1     2 b 0    10 w +     4 w 1001    2      Test0002 Player0002               2638                             3.5    3     9 w 1     7 b 1     1 w 1     4 b 0     6 b =001    3      Test0003 Player0003               2582                             2.5    8    10 b 1     6 w =     4 b -    11 b 1     7 w 0001    4      Test0004 Player0004               2478                             3.5    4    11 w =     8 b 1     3 w +     2 w 1     1 b 0001    5      Test0005 Player0005               2456                             2.0    9    12 b 1     1 b 0     7 w 0     8 w 1    10 b 0001    6      Test0006 Player0006               2431                             3.0    5    13 w +     3 b =    13 w 1     7 b 0     2 w =001    7      Test0007 Player0007               2421                             4.0    2    14 b 1     2 w 0     5 b 1     6 w 1     3 b 1001    8      Test0008 Player0008               2385                             2.0   10     1 w 0     4 w 0    14 b 1     5 b 0    12 w 1001    9      Test0009 Player0009               2348                             3.0    6     2 b 0    14 w 1    10 b 0    13 w 1    11 w 1001   10      Test0010 Player0010               2345                             3.0    7     3 w 0    11 b 1     9 w 1     1 b -     5 w 1001   11      Test0011 Player0011               2328                             1.5   12     4 b =    10 w 0    12 b 1     3 w 0     9 b 0001   12      Test0012 Player0012               2323                             1.0   13     5 w 0    13 b 0    11 w 0    14 w 1     8 b 0001   13      Test0013 Player0013               2282                             2.0   11     6 b -    12 w 1     6 b 0     9 b 0    14 w +001   14      Test0014 Player0014               2260                             0.0   14     7 w 0     9 b 0     8 w 0    12 b 0    13 b -092 FIDE_BURSTEIN202 PTS BH/C1 BH SB DE

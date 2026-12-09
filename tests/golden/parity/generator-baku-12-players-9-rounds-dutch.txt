@@ -1,0 +1,235 @@
+=== step 1: --dutch gen.trf -c -l check.list
+exit: 0
+--- stdout
+gen: Round #1
+  Result: consistent
+gen: Round #2
+  Result: consistent
+gen: Round #3
+  Result: consistent
+gen: Round #4
+  Result: consistent
+gen: Round #5
+  Result: consistent
+gen: Round #6
+  Result: consistent
+gen: Round #7
+  Result: consistent
+gen: Round #8
+  Result: consistent
+gen: Round #9
+  Result: consistent
+gen: CONSISTENT, 9 of 9 rounds match the checker.
+
+
+--- stderr
+
+--- file check.list
+Round #1
+
+ID	Pts	-	Pref	C2	C14	C16	  Cur		
+
+ 1	1.0	 	  A 	 Y	   	   	 (4W)		
+ 2	1.0	 	  A 	 Y	   	   	 (5B)		
+ 3	1.0	 	  A 	 Y	   	   	 (6W)		
+ 4	1.0	 	  A 	 Y	   	   	 (1B)		
+ 5	1.0	 	  A 	 Y	   	   	 (2W)		
+ 6	1.0	 	  A 	 Y	   	   	 (3B)		
+
+ 7	0.0	 	  A 	 Y	   	   	(10W)		
+ 8	0.0	 	  A 	 Y	   	   	(11B)		
+ 9	0.0	 	  A 	 Y	   	   	(12W)		
+10	0.0	 	  A 	 Y	   	   	 (7B)		
+11	0.0	 	  A 	 Y	   	   	 (8W)		
+12	0.0	 	  A 	 Y	   	   	 (9B)		
+
+
+Round #2
+
+ID	Pts	--	Pref	C2	C14	C16	  Cur		R1	
+
+ 2	2.0	 B	 (W)	 Y	   	   	 (3W)		 5	
+ 3	2.0	 W	 (B)	 Y	   	   	 (2B)		 6	
+
+ 1	1.5	 W	 (B)	 Y	   	   	 (6B)		 4	
+ 4	1.5	 B	 (W)	 Y	   	   	 (5W)		 1	
+
+ 5	1.0	 W	 (B)	 Y	   	   	 (4B)		 2	
+ 6	1.0	 B	 (W)	 Y	   	   	 (1W)		 3	
+ 7	1.0	 W	 (B)	 Y	   	   	 (8B)		10	
+
+ 8	0.5	 B	 (W)	 Y	   	   	 (7W)		11	
+ 9	0.5	 W	 (B)	 Y	   	   	(10B)		12	
+11	0.5	 W	 (B)	 Y	   	   	(12B)		 8	
+12	0.5	 B	 (W)	 Y	   	   	(11W)		 9	
+
+10	0.0	 B	 (W)	 Y	   	   	 (9W)		 7	
+
+
+Round #3
+
+ID	Pts	---	Pref	C2	C14	C16	  Cur		R1	R2	
+
+ 3	3.0	 WB	  w 	 Y	   	   	 (1W)		 6	 2	
+
+ 1	2.5	 WB	  w 	 Y	  D	   	 (3B)		 4	 6	
+
+ 2	2.0	 BW	  b 	 Y	   	   	 (4B)		 5	 3	
+ 4	2.0	 BW	  b 	 Y	  D	   	 (2W)		 1	 5	
+
+ 5	1.5	 WB	  w 	 Y	  U	   	 (9W)		 2	 4	
+ 7	1.5	 WB	  w 	 Y	  D	   	(11W)		10	 8	
+ 9	1.5	 WB	  w 	 Y	  D	   	 (5B)		12	10	
+11	1.5	 WB	  w 	 Y	   	   	 (7B)		 8	12	
+
+ 6	1.0	 BW	  b 	 Y	  U	   	 (8B)		 3	 1	
+ 8	1.0	 BW	  b 	 Y	  U	   	 (6W)		11	 7	
+
+12	0.5	 BW	  b 	 Y	   	   	(10B)		 9	11	
+
+10	0.0	 BW	  b 	 Y	  U	   	(12W)		 7	 9	
+
+
+Round #4
+
+ID	Pts	----	Pref	C2	C14	C16	  Cur		R1	R2	R3	
+
+ 3	3.5	 WBW	 (B)	 Y	  D	   	(11B)		 6	 2	 1	
+
+11	2.5	 WBB	  W 	 Y	   	   	 (3W)		 8	12	 7	
+
+ 1	2.0	 WBB	  W 	 Y	  U	  D	 (8W)		 4	 6	 3	
+ 2	2.0	 BWB	 (W)	 Y	   	   	 (7W)		 5	 3	 4	
+ 4	2.0	 BWW	  B 	 Y	   	  D	 (9B)		 1	 5	 2	
+ 8	2.0	 BWW	  B 	 Y	   	  U	 (1B)		11	 7	 6	
+ 9	2.0	 WBB	  W 	 Y	   	  D	 (4W)		12	10	 5	
+
+ 5	1.5	 WBW	 (B)	 Y	   	  U	(10W)		 2	 4	 9	
+ 7	1.5	 WBW	 (B)	 Y	   	  D	 (2B)		10	 8	11	
+
+10	1.0	 BWW	  B 	 Y	  U	  U	 (5B)		 7	 9	12	
+
+ 6	0.5	 BWB	 (W)	 Y	   	  U	(12W)		 3	 1	 8	
+12	0.5	 BWB	 (W)	 Y	  D	   	 (6B)		 9	11	10	
+
+
+Round #5
+
+ID	Pts	-----	Pref	C2	C14	C16	  Cur		R1	R2	R3	R4	
+
+ 3	4.5	 WBWB	  w 	 Y	  D	  D	 (4W)		 6	 2	 1	11	
+
+ 1	3.0	 WBBW	  b 	 Y	   	  U	 (2W)		 4	 6	 3	 8	
+ 4	3.0	 BWWB	  w 	 Y	   	   	 (3B)		 1	 5	 2	 9	
+
+ 2	2.5	 BWBW	  b 	 Y	  D	   	 (1B)		 5	 3	 4	 7	
+11	2.5	 WBBW	  b 	 Y	  U	   	(10B)		 8	12	 7	 3	
+
+ 7	2.0	 WBWB	  w 	 Y	  U	   	 (9W)		10	 8	11	 2	
+ 8	2.0	 BWWB	  w 	 Y	   	   	 (5W)		11	 7	 6	 1	
+ 9	2.0	 WBBW	  b 	 Y	   	   	 (7B)		12	10	 5	 4	
+10	2.0	 BWWB	  w 	 Y	  U	  U	(11W)		 7	 9	12	 5	
+
+ 5	1.5	 WBWW	  B 	 Y	  D	   	 (8B)		 2	 4	 9	10	
+12	1.5	  BWB	 (W)	 N	  D	  D	 (6W)		 9	11	10	  	
+
+ 6	0.5	  BWB	 (W)	 Y	   	   	(12B)		 3	 1	 8	  	
+
+
+Round #6
+
+ID	Pts	------	Pref	C2	C14	C16	  Cur		R1	R2	R3	R4	R5	
+
+ 3	4.0	 WBWBW	 (B)	 Y	  D	  D	 (8W)		 6	 2	 1	11	 4	
+
+ 1	3.5	 WBBWW	  B 	 Y	  D	   	(11B)		 4	 6	 3	 8	 2	
+ 4	3.5	 BWWBB	  W 	 Y	  U	   	 (7W)		 1	 5	 2	 9	 3	
+11	3.5	 WBBWB	 (W)	 Y	  D	  U	 (1W)		 8	12	 7	 3	10	
+
+ 7	3.0	 WBWBW	 (B)	 Y	   	  U	 (4B)		10	 8	11	 2	 9	
+ 8	3.0	 BWWBW	 (B)	 Y	  D	   	 (3B)		11	 7	 6	 1	 5	
+
+ 2	2.0	 BWBWB	 (W)	 Y	  U	  D	(10W)		 5	 3	 4	 7	 1	
+ 9	2.0	 WBBWB	 (W)	 Y	   	   	 (6B)		12	10	 5	 4	 7	
+10	2.0	 BWWBW	 (B)	 Y	  U	  U	 (2B)		 7	 9	12	 5	11	
+
+12	1.5	  BWBW	  b 	 N	  D	  D	 (5W)		 9	11	10	  	 6	
+
+ 5	1.0	 WBWWB	 (B)	 Y	  U	  D	(12B)		 2	 4	 9	10	 8	
+ 6	1.0	  BWBB	  W 	 Y	  U	   	 (9W)		 3	 1	 8	  	12	
+
+
+Round #7
+
+ID	Pts	-------	Pref	C2	C14	C16	  Cur		R1	R2	R3	R4	R5	R6	
+
+ 1	4.5	 WBBWWB	  w 	 Y	   	  D	 (7B)		 4	 6	 3	 8	 2	11	
+ 4	4.5	 BWWBBW	  b 	 Y	  D	  U	 (8B)		 1	 5	 2	 9	 3	 7	
+
+ 3	4.0	 WBWBWW	  B 	 Y	  D	  D	 (9B)		 6	 2	 1	11	 4	 8	
+ 8	4.0	 BWWBWB	  w 	 Y	  U	  D	 (4W)		11	 7	 6	 1	 5	 3	
+
+11	3.5	 WBBWBW	  b 	 Y	   	  D	 (5B)		 8	12	 7	 3	10	 1	
+
+ 2	3.0	 BWBWBW	  b 	 Y	   	  U	(12W)		 5	 3	 4	 7	 1	10	
+ 7	3.0	 WBWBWB	  w 	 Y	  U	   	 (1W)		10	 8	11	 2	 9	 4	
+
+ 5	2.0	 WBWWBB	  W 	 Y	  U	  U	(11W)		 2	 4	 9	10	 8	12	
+ 6	2.0	   BWBB	  W 	 N	  D	  U	(10W)		 3	 1	 8	  	12	  	
+ 9	2.0	  WBBWB	 (W)	 Y	   	   	 (3W)		12	10	 5	 4	 7	  	
+10	2.0	 BWWBWB	  w 	 Y	   	  U	 (6B)		 7	 9	12	 5	11	 2	
+
+12	1.5	  BWBWW	  B 	 N	  D	  D	 (2B)		 9	11	10	  	 6	 5	
+
+
+Round #8
+
+ID	Pts	--------	Pref	C2	C14	C16	  Cur		R1	R2	R3	R4	R5	R6	R7	
+
+ 1	5.5	 WBBWWBB	  W 	 Y	  D	   	 (9W)		 4	 6	 3	 8	 2	11	 7	
+
+ 4	5.0	 BWWBBWB	 (W)	 Y	  D	  D	(11W)		 1	 5	 2	 9	 3	 7	 8	
+
+ 8	4.5	 BWWBWBW	 (B)	 Y	  U	  U	 (2W)		11	 7	 6	 1	 5	 3	 4	
+11	4.5	 WBBWBWB	 (W)	 Y	  D	   	 (4B)		 8	12	 7	 3	10	 1	 5	
+
+ 2	4.0	 BWBWBWW	  B 	 Y	  D	   	 (8B)		 5	 3	 4	 7	 1	10	12	
+ 3	4.0	 WBWBWWB	 (B)	 Y	  D	  D	(10B)		 6	 2	 1	11	 4	 8	 9	
+
+ 7	3.0	 WBWBWBW	 (B)	 Y	  U	  U	(12B)		10	 8	11	 2	 9	 4	 1	
+ 9	3.0	  WBBWBW	  b 	 Y	  U	   	 (1B)		12	10	 5	 4	 7	  	 3	
+
+ 6	2.5	   BWBBW	 (W)	 N	   	  D	 (5W)		 3	 1	 8	  	12	  	10	
+10	2.5	 BWWBWBB	  W 	 Y	   	   	 (3W)		 7	 9	12	 5	11	 2	 6	
+
+ 5	2.0	 WBWWBBW	 (B)	 Y	  U	  U	 (6B)		 2	 4	 9	10	 8	12	11	
+
+12	1.5	  BWBWWB	  w 	 N	  U	  D	 (7W)		 9	11	10	  	 6	 5	 2	
+
+
+Round #9
+
+ID	Pts	---------	Pref	C2	C14	C16	  Cur		R1	R2	R3	R4	R5	R6	R7	R8	
+
+ 1	6.5	 WBBWWBBW	  b 	 Y	  D	  D	 (5B)		 4	 6	 3	 8	 2	11	 7	 9	
+
+ 4	5.5	 BWWBBWBW	  b 	 Y	  D	  D	(10B)		 1	 5	 2	 9	 3	 7	 8	11	
+
+ 2	5.0	 BWBWBWWB	  w 	 Y	  U	  D	(11B)		 5	 3	 4	 7	 1	10	12	 8	
+ 3	5.0	 WBWBWWBB	  W 	 Y	  D	  D	 (7W)		 6	 2	 1	11	 4	 8	 9	10	
+11	5.0	 WBBWBWBB	  W 	 Y	  U	  D	 (2W)		 8	12	 7	 3	10	 1	 5	 4	
+
+ 8	4.5	 BWWBWBWW	  B 	 Y	  D	  U	(12B)		11	 7	 6	 1	 5	 3	 4	 2	
+
+ 7	3.5	 WBWBWBWB	  w 	 Y	  D	  U	 (3B)		10	 8	11	 2	 9	 4	 1	12	
+
+ 5	3.0	 WBWWBBWB	  w 	 Y	  U	  U	 (1W)		 2	 4	 9	10	 8	12	11	 6	
+ 9	3.0	  WBBWBWB	 (W)	 Y	  U	  U	 (6W)		12	10	 5	 4	 7	  	 3	 1	
+
+ 6	2.5	   BWBBWW	  B 	 N	  D	   	 (9B)		 3	 1	 8	  	12	  	10	 5	
+10	2.5	 BWWBWBBW	  b 	 Y	  U	   	 (4W)		 7	 9	12	 5	11	 2	 6	 3	
+
+12	2.0	  BWBWWBW	 (B)	 N	  U	  U	 (8W)		 9	11	10	  	 6	 5	 2	 7	
+
+
+BBP Pairings <build info>
