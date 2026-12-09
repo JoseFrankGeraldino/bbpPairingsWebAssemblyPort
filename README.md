@@ -360,7 +360,9 @@ Gacrux's non-tie-break helpers (ACC, FLT, RFP, TOP, RND, STD, CSQ, RSES), team
 tie-breaks on an individual event, and the requests Gacrux itself cannot
 answer (it stops with "Program error"): an SSSC whose normalising factor
 rounds down to 0 (early rounds of an event with many boards; give `/K`), MPvGP
-before any primary score, a player in a game who is in no team.
+before any primary score, a player in a game who is in no team, FB or FB/C1 when
+the round the Fore Buchholz adjustment reads has no points for a player (a forfeit
+win or an unpaired round in the last round; story 2795).
 
 **Verification:** `tests/tiebreak_compare.py` runs every input through Gacrux
 and through the tool with the same arguments and requires identical output:
@@ -377,8 +379,8 @@ robins, 2-6 boards, reserves, every team record above, board forfeits and
 absences; plus one input per forced feature, including two teams that only
 the EDE board criteria separate), each in 10 variants (the same on the team
 list, the game points as primary score, the board criteria first on a fully
-tied field, team helpers). The one reference defect met (SSSC dividing by
-zero) is listed in the script and must be refused by our tool; it is counted
+tied field, team helpers). The reference defects met (SSSC dividing by
+zero; the FB adjustment reading a round without points) are listed in the script and must be refused by our tool; it is counted
 in the summary. 2026-11-09, locally: 711 individual inputs x 9 and 113 team
 inputs x 10 (100 seeds per source), **0 differences**. CI runs 20 seeds per
 source.

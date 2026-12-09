@@ -2034,10 +2034,20 @@ namespace tiebreak
         Value fbscore{ tbscore.vals.at("points") };
         if (adjustfore)
         {
-          // The reference reads the points of the last round it iterated.
+          // The reference reads the points of the last round it iterated; it
+          // stops with a KeyError when that round has none (a forfeit or an
+          // unpaired round without points), so the request is refused.
+          const auto lastPoints{ tbscore.pointsRound.find(last) };
+          if (lastPoints == tbscore.pointsRound.end())
+          {
+            throw InvalidRequestException(
+              "FB: player " + std::to_string(cmp.cid) + " has no points in"
+              " round " + std::to_string(last) + ", which the Fore Buchholz"
+              " adjustment reads; the reference stops with a program error");
+          }
           const Value adjust{
             Value::fromDecimal(opointsfordraw)
-            + Value::fromInt(-1) * tbscore.pointsRound.at(last) };
+            + Value::fromInt(-1) * lastPoints->second };
           abh = abh + adjust;
           fbscore = fbscore + adjust;
         }

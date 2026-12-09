@@ -115,7 +115,10 @@ TEAM_HELPERS = (
 #   SSSC divides by a normalising factor that rounds down to 0 (an early
 #   round of an event with many boards: floor(2 x 1 / 1 / 6) = 0).
 REFERENCE_PROGRAM_ERROR = b"### Error 510"
-KNOWN_REFERENCE_DEFECTS = (b"SSSC: the normalising factor is 0",)
+KNOWN_REFERENCE_DEFECTS = (
+    b"SSSC: the normalising factor is 0",
+    b"FB: player ",  # no points in the round the FB adjustment reads (story 2795)
+)
 KNOWN_DEFECT = "known reference defect"
 
 # Inputs both tools reject (name -> reason); both tools must fail.
@@ -315,6 +318,17 @@ SIMPLE_TRF = (
 )
 
 
+FB_NO_POINTS_TRF = (
+    b"012 Error case tournament\n"
+    b"001    1      Test0001 Player0001               1910                             3.0    1     3 b +     5 b 1     3 w +\n"
+    b"001    2      Test0002 Player0002               1516                             2.0    2     4 w 1     3 b 0  0000 - U\n"
+    b"001    3      Test0003 Player0003               1479                             1.0    4     1 w -     2 w 1     1 b -\n"
+    b"001    4      Test0004 Player0004               1364                             1.0    5     2 b 0  0000 - U     5 w -\n"
+    b"001    5      Test0005 Player0005               1283                             2.0    3  0000 - U     1 w 0     4 b +\n"
+    b"092 FIDE_DUTCH_2025\n"
+)
+
+
 def small_team_trf(extra: tuple[str, ...] = (), size: int = 2) -> bytes:
     """A consistent four-team event, two boards by default, with extra records."""
     options = tiebreak_team_inputs.Options(
@@ -368,6 +382,13 @@ def error_cases() -> list[ErrorCase]:
             # a six-board event gives the factor floor(2 x 1 / 1 / 6) = 0.
             "sssc-zero-factor", ["-i", "input.trf", "-n", "1", "-t", "SSSC"],
             small_team_trf(size=6), 3, "SSSC: the normalising factor is 0",
+        ),
+        ErrorCase(
+            # A known reference defect (KNOWN_REFERENCE_DEFECTS, story 2795):
+            # the last round of player 1 is a forfeit win with no points, and
+            # the Fore Buchholz adjustment reads exactly that round.
+            "fb-no-points-in-last-round", ["-i", "input.trf", "-t", "FB"],
+            FB_NO_POINTS_TRF, 3, "FB: player 1 has no points in round 3",
         ),
         ErrorCase(
             "sssc-individual", ["-i", "input.trf", "-t", "SSSC"],

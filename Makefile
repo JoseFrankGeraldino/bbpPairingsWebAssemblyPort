@@ -491,7 +491,7 @@ dist-wasm: wasm-web
 # published from here: consumers build the packages from a pinned commit of
 # this repository with these targets (README "Release packages").
 
-PACKAGE_VERSION := 0.2.3
+PACKAGE_VERSION := 0.2.4
 PACKAGES_DIR := dist/packages
 PACKAGE_TEST_DIR := build/package-test
 PACKAGE_ARGS = --native $(DIST_DIR) --wasm $(DIST_WASM_DIR) \
