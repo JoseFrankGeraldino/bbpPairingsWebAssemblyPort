@@ -1,0 +1,16 @@
+=== step 1: checker_consistent.input
+exit: 0
+--- stdout
+file: checker_consistent.input
+read: ok (80 player slots, 5 rounds played, 5 rounds expected)
+system: none in file, Dutch assumed (as with --dutch)
+canonical-write: ok
+canonical-stable: yes
+model-write: 82 input lines, 83 output lines, 1 not reproduced verbatim
+  - 012 AutoTest Tournament 7
+  + ### 012 AutoTest Tournament 7
+  + 142 5
+model-reread-equal: yes
+
+--- stderr
+

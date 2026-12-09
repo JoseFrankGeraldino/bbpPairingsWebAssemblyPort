@@ -1,0 +1,18 @@
+=== step 1: --dutch checker_consistent.input -c
+exit: 0
+--- stdout
+checker_consistent: Round #1
+  Result: consistent
+checker_consistent: Round #2
+  Result: consistent
+checker_consistent: Round #3
+  Result: consistent
+checker_consistent: Round #4
+  Result: consistent
+checker_consistent: Round #5
+  Result: consistent
+checker_consistent: CONSISTENT, 5 of 5 rounds match the checker.
+
+
+--- stderr
+

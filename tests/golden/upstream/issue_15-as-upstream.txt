@@ -1,7 +1,8 @@
 === step 1: --burstein issue_15.input -c
-exit: 0
+exit: 1
 --- stdout
 issue_15: Round #1
+  Result: INCONSISTENT. First difference: checker 91 - 1, tournament 90 - 1
   Checker pairings        Tournament pairings 
      91 -   1                 90 -   1
       2 -  92                  2 -  89
@@ -95,6 +96,7 @@ issue_15: Round #1
      90 - 180                136 - 135
 
 issue_15: Round #2
+  Result: INCONSISTENT. First difference: checker 1 - 102, tournament 1 - 44
   Checker pairings        Tournament pairings 
       1 - 102                  1 -  44
      99 -   2                 49 -   2
@@ -187,6 +189,7 @@ issue_15: Round #2
     127 - 180                151 - 154
 
 issue_15: Round #3
+  Result: INCONSISTENT. First difference: checker 2 - 27, tournament 2 - 101
   Checker pairings        Tournament pairings 
       2 -  27                  2 - 101
       6 - 101                  6 - 114
@@ -276,6 +279,7 @@ issue_15: Round #3
     160 - 179                170 - 179
 
 issue_15: Round #4
+  Result: INCONSISTENT. First difference: checker 1 - 4, tournament 1 - 18
   Checker pairings        Tournament pairings 
       1 -   4                  1 -  18
      18 -   2                  6 -   2
@@ -364,6 +368,7 @@ issue_15: Round #4
     178 - 170                178 - 160
 
 issue_15: Round #5
+  Result: INCONSISTENT. First difference: checker 35 - 1, tournament 31 - 1
   Checker pairings        Tournament pairings 
      35 -   1                 31 -   1
       2 -  30                  2 -  18
@@ -444,6 +449,7 @@ issue_15: Round #5
     163 - 145                134 - 145
 
 issue_15: Round #6
+  Result: INCONSISTENT. First difference: checker 40 - 8, tournament 28 - 8
   Checker pairings        Tournament pairings 
      40 -   8                 28 -   8
      36 -  17                 27 -  17
@@ -515,6 +521,7 @@ issue_15: Round #6
     169 - 134                150 - 134
 
 issue_15: Round #7
+  Result: INCONSISTENT. First difference: checker 8 - 44, tournament 8 - 43
   Checker pairings        Tournament pairings 
       8 -  44                  8 -  43
       3 -  27                 16 -  27
@@ -598,6 +605,7 @@ issue_15: Round #7
     138 - 178                178 - 138
 
 issue_15: Round #8
+  Result: INCONSISTENT. First difference: checker 22 - 4, tournament 43 - 4
   Checker pairings        Tournament pairings 
      22 -   4                 43 -   4
      35 -  18                 22 -  18
@@ -668,6 +676,7 @@ issue_15: Round #8
     166 - 179                169 - 140
 
 issue_15: Round #9
+  Result: INCONSISTENT. First difference: checker 35 - 6, tournament 10 - 6
   Checker pairings        Tournament pairings 
      35 -   6                 10 -   6
      43 -   1                 86 -   1
@@ -744,6 +753,7 @@ issue_15: Round #9
     160 - 141                160 - 180
 
 issue_15: Round #10
+  Result: INCONSISTENT. First difference: checker 29 - 2, tournament 3 - 2
   Checker pairings        Tournament pairings 
      29 -   2                  3 -   2
       3 -  16                 29 -   8
@@ -821,6 +831,7 @@ issue_15: Round #10
     160 - 163                166 - 160
 
 issue_15: Round #11
+  Result: INCONSISTENT. First difference: checker 36 - 15, tournament 36 - 32
   Checker pairings        Tournament pairings 
      36 -  15                 36 -  32
      26 -  32                 10 -  15
@@ -892,6 +903,7 @@ issue_15: Round #11
     175 - 162                168 - 177
     167 - 177                174 - 176
 
+issue_15: INCONSISTENT, 0 of 11 rounds match the checker.
 
 
 --- stderr

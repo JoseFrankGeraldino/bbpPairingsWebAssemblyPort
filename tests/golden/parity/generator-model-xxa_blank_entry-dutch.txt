@@ -1,6 +1,7 @@
 === step 1: --dutch gen.trf -c -l check.list
 exit: 0
 --- stdout
+gen: CONSISTENT, 0 of 0 rounds match the checker.
 
 
 --- stderr

@@ -1,15 +1,18 @@
 === step 1: --dutch synthetic-partial-after-round3.trf -c -l check.list
-exit: 0
+exit: 1
 --- stdout
 synthetic-partial-after-round3: Round #1
+  Result: INCONSISTENT. First difference: checker 5 - 2, tournament 2 - 5
   Checker pairings        Tournament pairings 
       5 -   2                  2 -   5
 
 synthetic-partial-after-round3: Round #2
+  Result: INCONSISTENT. First difference: checker 2 - 1, tournament 2 - 6
   Checker pairings        Tournament pairings 
       2 -   1                  2 -   6
       6 -   5                  1 -   5
 
+synthetic-partial-after-round3: INCONSISTENT, 0 of 2 rounds match the checker.
 
 
 --- stderr

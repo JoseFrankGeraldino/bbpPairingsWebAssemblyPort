@@ -2,13 +2,22 @@
 exit: 0
 --- stdout
 gen: Round #1
+  Result: consistent
 gen: Round #2
+  Result: consistent
 gen: Round #3
+  Result: consistent
 gen: Round #4
+  Result: consistent
 gen: Round #5
+  Result: consistent
 gen: Round #6
+  Result: consistent
 gen: Round #7
+  Result: consistent
 gen: Round #8
+  Result: consistent
+gen: CONSISTENT, 8 of 8 rounds match the checker.
 
 
 --- stderr

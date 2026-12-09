@@ -224,7 +224,8 @@ def generated_ok(results, files):
 def same_as_upstream_expected(expected: bytes, to_stdout: bool):
     def check(results, files):
         _args, rc, stdout, _stderr = results[0]
-        if rc != 0:
+        # -c (output on stdout) exits 1 when the file differs from the checker.
+        if rc not in ((0, 1) if to_stdout else (0,)):
             return "engine exited %d" % rc
         actual = stdout if to_stdout else files.get("out.txt")
         if actual != expected:
@@ -323,7 +324,7 @@ def upstream_cases() -> list[Case]:
                 "upstream/%s-other-mode" % name,
                 [other],
                 {path.name: read_bytes(path)},
-                check=expect_exit(0, 3) if to_stdout else expect_exit(0),
+                check=expect_exit(0, 3) if to_stdout else expect_exit(0, 1),
             )
         )
     return cases
@@ -424,7 +425,7 @@ def parity_cases() -> list[Case]:
                     [[flag, "gen.trf", "-c", "-l", "check.list"]],
                     {"gen.trf": trf},
                     outputs=["check.list"],
-                    check=expect_exit(0),
+                    check=expect_exit(0, 1),
                 )
             )
     return cases

@@ -1,6 +1,7 @@
 === step 1: --burstein burstein_2026_seeding.input -c
 exit: 0
 --- stdout
+burstein_2026_seeding: CONSISTENT, 0 of 0 rounds match the checker.
 
 
 --- stderr

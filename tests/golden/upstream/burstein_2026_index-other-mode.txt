@@ -1,11 +1,14 @@
 === step 1: --burstein burstein_2026_index.input -c
-exit: 0
+exit: 1
 --- stdout
 burstein_2026_index: Round #1
+  Result: consistent
 burstein_2026_index: Round #2
+  Result: INCONSISTENT. First difference: checker 6 - 4, tournament 4 - 6
   Checker pairings        Tournament pairings 
       6 -   4                  4 -   6
 
+burstein_2026_index: INCONSISTENT, 1 of 2 rounds match the checker.
 
 
 --- stderr

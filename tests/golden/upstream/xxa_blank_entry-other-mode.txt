@@ -1,6 +1,7 @@
 === step 1: --dutch xxa_blank_entry.input -c
 exit: 0
 --- stdout
+xxa_blank_entry: CONSISTENT, 0 of 0 rounds match the checker.
 
 
 --- stderr

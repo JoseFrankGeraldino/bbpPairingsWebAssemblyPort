@@ -1,10 +1,12 @@
 === step 1: --dutch burstein_bye_checklist.input -c
-exit: 0
+exit: 1
 --- stdout
 burstein_bye_checklist: Round #1
+  Result: INCONSISTENT. First difference: checker 4 - 2, tournament 2 - 4
   Checker pairings        Tournament pairings 
       4 -   2                  2 -   4
 
+burstein_bye_checklist: INCONSISTENT, 0 of 1 rounds match the checker.
 
 
 --- stderr

@@ -258,6 +258,29 @@ it), then pinned here:
 | `a23c55c` | Baku acceleration put the first half of the players, rounded up, into GA; C.04.7 Article 1.2 (from 1 February 2026) rounds up to an even number (2 * Q, Q = players / 4 rounded up), so 9 or 10 players paired wrongly | `upstream/baku_group_a_even-*`, `upstream/baku_group_a_odd-*` |
 | `8060832` | Burstein brackets kept the matching structure of the old rules (at most one floater per scoregroup, scoregroups merged); C.04.4.2 (from 1 February 2026) pairs each bracket by [C4] to [C8] and the order of Article 4 | `upstream/burstein_2026_c5-*`, `_c6-*`, `_c7-*`, `_c8-*`, `_order-*` |
 
+## Checker report and exit codes (`-c`)
+
+The fork's checker (`bbpPairings --dutch <trf> -c`) prints one block per round
+and exits non-zero when a round differs (story 2794):
+
+```
+<file>: Round #2
+  Result: INCONSISTENT. First difference: checker 8 - 5, tournament 5 - 4
+  Checker pairings        Tournament pairings
+  ...
+<file>: Round #3
+  Result: consistent
+<file>: INCONSISTENT, 1 of 3 rounds match the checker.
+```
+
+Exit codes: 0 every round matches, 1 at least one round differs (a round where
+the checker finds no valid pairing counts as a difference), 3 invalid file or a
+file without players, 5 file not readable. The tie-break tool's `-c` report is
+described under "Tie-break tool (E3)". Golden files record the exit code and
+the report lines; the harness accepts exit 1 for `-c` steps whose input
+legitimately differs from the checker (the `features` histories, the fork's
+regression inputs) and still requires exit 0 for generated tournaments.
+
 ## Known engine limitations (not fixed)
 
 - **Small `max_players` / `max_rounds` need `engine_comparison=no`**: the

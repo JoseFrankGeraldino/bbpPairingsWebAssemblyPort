@@ -2,19 +2,34 @@
 exit: 0
 --- stdout
 issue_7: Round #1
+  Result: consistent
 issue_7: Round #2
+  Result: consistent
 issue_7: Round #3
+  Result: consistent
 issue_7: Round #4
+  Result: consistent
 issue_7: Round #5
+  Result: consistent
 issue_7: Round #6
+  Result: consistent
 issue_7: Round #7
+  Result: consistent
 issue_7: Round #8
+  Result: consistent
 issue_7: Round #9
+  Result: consistent
 issue_7: Round #10
+  Result: consistent
 issue_7: Round #11
+  Result: consistent
 issue_7: Round #12
+  Result: consistent
 issue_7: Round #13
+  Result: consistent
 issue_7: Round #14
+  Result: consistent
+issue_7: CONSISTENT, 14 of 14 rounds match the checker.
 
 
 --- stderr

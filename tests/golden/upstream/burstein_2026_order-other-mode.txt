@@ -2,9 +2,14 @@
 exit: 0
 --- stdout
 burstein_2026_order: Round #1
+  Result: consistent
 burstein_2026_order: Round #2
+  Result: consistent
 burstein_2026_order: Round #3
+  Result: consistent
 burstein_2026_order: Round #4
+  Result: consistent
+burstein_2026_order: CONSISTENT, 4 of 4 rounds match the checker.
 
 
 --- stderr

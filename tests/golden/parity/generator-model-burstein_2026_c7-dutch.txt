@@ -1,16 +1,23 @@
 === step 1: --burstein gen.trf -c -l check.list
-exit: 0
+exit: 1
 --- stdout
 gen: Round #1
+  Result: consistent
 gen: Round #2
+  Result: consistent
 gen: Round #3
+  Result: consistent
 gen: Round #4
+  Result: consistent
 gen: Round #5
+  Result: INCONSISTENT. First difference: checker 4 - 7, tournament 6 - 4
   Checker pairings        Tournament pairings 
       4 -   7                  6 -   4
       6 -   0                  7 -   0
 
 gen: Round #6
+  Result: consistent
+gen: INCONSISTENT, 5 of 6 rounds match the checker.
 
 
 --- stderr

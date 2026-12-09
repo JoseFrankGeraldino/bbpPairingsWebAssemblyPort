@@ -2,8 +2,12 @@
 exit: 0
 --- stdout
 burstein_2026_c5: Round #1
+  Result: consistent
 burstein_2026_c5: Round #2
+  Result: consistent
 burstein_2026_c5: Round #3
+  Result: consistent
+burstein_2026_c5: CONSISTENT, 3 of 3 rounds match the checker.
 
 
 --- stderr

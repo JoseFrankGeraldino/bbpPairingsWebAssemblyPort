@@ -2,8 +2,12 @@
 exit: 0
 --- stdout
 dutch_2025_C5: Round #1
+  Result: consistent
 dutch_2025_C5: Round #2
+  Result: consistent
 dutch_2025_C5: Round #3
+  Result: consistent
+dutch_2025_C5: CONSISTENT, 3 of 3 rounds match the checker.
 
 
 --- stderr

@@ -1,10 +1,12 @@
 === step 1: --dutch in.trf -c -l
-exit: 0
+exit: 1
 --- stdout
 in: Round #1
+  Result: consistent
 in: Round #2
-No valid pairing exists for round 2.
+  Result: INCONSISTENT. No valid pairing exists for round 2.
 
+in: INCONSISTENT, 1 of 2 rounds match the checker.
 
 
 --- stderr

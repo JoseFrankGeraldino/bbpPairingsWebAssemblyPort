@@ -52,7 +52,7 @@ def case(name, steps, inputs=None, outputs=None, exit=(0,)):
     }
 
 
-def pair_and_check(name, data, systems=("dutch", "burstein"), pair_exit=(0,), check_exit=(0,)):
+def pair_and_check(name, data, systems=("dutch", "burstein"), pair_exit=(0,), check_exit=(0, 1)):
     """Pair the next round (stdout) and check the played rounds (checklist)."""
     out = []
     for system in systems:
@@ -375,7 +375,7 @@ def error_cases(fixtures) -> list[dict]:
     cases.append(pair_error("trf-no-initial-colour",
                             build([Player(1, 2000), Player(2, 1900)], ["012 x", "XXR 3"])))
     cases.append(pair_error("trf-empty-file", b""))
-    cases.append(pair_error("trf-empty-file-check", b"", mode="-c", exit=(0,)))
+    cases.append(pair_error("trf-empty-file-check", b"", mode="-c", exit=(3,)))
 
     # 240 (byes), 250/XXA (accelerations), 260/XXP (forbidden pairs).
     cases.append(raw_line_case("trf-240-too-short", "240 H   2"))

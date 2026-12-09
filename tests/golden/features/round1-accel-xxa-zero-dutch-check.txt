@@ -1,6 +1,7 @@
 === step 1: --dutch in.trf -c -l
 exit: 0
 --- stdout
+in: CONSISTENT, 0 of 0 rounds match the checker.
 
 
 --- stderr

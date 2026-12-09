@@ -1,6 +1,7 @@
 === step 1: --dutch baku_group_a_even.input -c
 exit: 0
 --- stdout
+baku_group_a_even: CONSISTENT, 0 of 0 rounds match the checker.
 
 
 --- stderr

@@ -2,10 +2,16 @@
 exit: 0
 --- stdout
 synthetic-8players-5rounds-completed: Round #1
+  Result: consistent
 synthetic-8players-5rounds-completed: Round #2
+  Result: consistent
 synthetic-8players-5rounds-completed: Round #3
+  Result: consistent
 synthetic-8players-5rounds-completed: Round #4
+  Result: consistent
 synthetic-8players-5rounds-completed: Round #5
+  Result: consistent
+synthetic-8players-5rounds-completed: CONSISTENT, 5 of 5 rounds match the checker.
 
 
 --- stderr

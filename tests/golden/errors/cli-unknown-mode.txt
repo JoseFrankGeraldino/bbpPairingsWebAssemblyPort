@@ -11,3 +11,5 @@ Command line argument syntax:
 <engine> [-r] (--dutch | --burstein) input-file -p [output-file] [-l [check-list-file]]
 <engine> [-r] (--dutch | --burstein) (model-file -g | -g [config-file]) -o trf_file [-s random_seed] [-l [check-list-file]]
 
+Exit codes of -c: 0 every round matches the checker, 1 at least one round differs, 3 invalid file or no players, 5 file unreadable.
+

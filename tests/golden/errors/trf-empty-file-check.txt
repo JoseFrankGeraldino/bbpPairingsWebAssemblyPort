@@ -1,7 +1,7 @@
 === step 1: --dutch in.trf -c
-exit: 0
+exit: 3
 --- stdout
 
-
 --- stderr
+Error checking file in.trf: The file has no players to check.
 
