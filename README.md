@@ -303,6 +303,15 @@ Exit codes: 0 success, 1 the `-c` check found a rank that differs from the file
 status), 3 invalid file or request, 4 a number too large, 5 file not readable or
 output not writable, 2 unexpected error.
 
+Check report (**deliberate addition**, `-c` only): one line on the error stream,
+so the table and `Check:` line on the output stay identical to Gacrux's.
+`<file>: CONSISTENT, the ranks in the file match the computed ranks.` or
+`<file>: INCONSISTENT, k of n ranks differ. First difference: start no X has
+rank A in the file and rank B computed (PTS=3.0 BH=12.0 ...).` The file holds
+only the final ranking, so the check covers the last round (or the round given
+with `-n`); X is the competitor with the lowest file rank among those whose rank
+differs, and the values are the tie-breaks the checker computed for it.
+
 **Individual tournaments (milestone 1):** every individual tie-break of FIDE's
 mandatory list: DE, WIN, WON, BPG, BWG, REP, PS, BH, FB, SB, AOB, KS, ARO,
 TPR, PTP, APRO, APPO with the C1/C2/M1/M2/P/F/Lx variants, plus the helpers

@@ -47,6 +47,8 @@ namespace tiebreak
   {
     int cid{ };
     int rank{ };
+    /** The rank the file gives this competitor (what -c compares with). */
+    int fileRank{ };
     std::vector<Value> scores{ };
   };
 

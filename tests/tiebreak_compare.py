@@ -480,8 +480,13 @@ def error_cases() -> list[ErrorCase]:
         ),
         ErrorCase(
             "check-fails", ["-i", "input.trf", "-c", "-t", "PTS"],
-            SIMPLE_TRF.replace(b"   1.0    1", b"   1.0    2"), 1, "",
+            SIMPLE_TRF.replace(b"   1.0    1", b"   1.0    2"), 1,
+            "INCONSISTENT, 1 of 2 ranks differ. First difference: start no 1",
             stdout="Check: False",
+        ),
+        ErrorCase(
+            "check-passes", ["-i", "input.trf", "-c", "-t", "PTS"],
+            SIMPLE_TRF, 0, "input.trf: CONSISTENT", stdout="Check: True",
         ),
         ErrorCase(
             "stdin-and-delimiters", ["-i", "-", "-d", "S", "-o", "out.txt"],

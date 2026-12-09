@@ -2479,7 +2479,8 @@ namespace tiebreak
       result.check = true;
       for (const Competitor &cmp : cmps)
       {
-        result.competitors.push_back({ cmp.cid, cmp.rank, cmp.tiebreakScore });
+        result.competitors.push_back(
+          { cmp.cid, cmp.rank, cmp.orgrank, cmp.tiebreakScore });
         result.check = result.check && cmp.rank == cmp.orgrank;
       }
       return result;

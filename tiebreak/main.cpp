@@ -9,6 +9,10 @@
  *            [-n <round>] [-r] [-d T|S|C|B] [-o <file>]
  * Output is the tab-separated table tiebreakchecker writes with -d T.
  *
+ * With -c a one-line report goes to the error stream: CONSISTENT, or
+ * INCONSISTENT naming the first competitor whose rank differs and that
+ * competitor's tie-break values.
+ *
  * Exit codes: 0 success, 1 the -c check found a rank that differs from the
  * file, 2 unexpected error, 3 invalid file or request, 4 a number exceeds
  * what the tool can hold, 5 the input cannot be read or the output written.
@@ -19,6 +23,7 @@
 #include <fstream>
 #include <iostream>
 #include <iterator>
+#include <limits>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -33,7 +38,14 @@ namespace
   const char *const USAGE{
     "Usage: tiebreak -i <file> [-t <descriptor>...] [-c] [-p | -s]\n"
     "                [-u <rating>] [-n <round>] [-r] [-d T|S|C|B]"
-    " [-o <file>]\n" };
+    " [-o <file>]\n"
+    "With -c the ranks in the file are checked and a one-line report goes to"
+    " the error stream.\n"
+    "Exit codes: 0 success (with -c: every rank matches), 1 -c found a rank"
+    " that differs,\n"
+    "            3 invalid file or request, 4 number too large, 5 file not"
+    " readable or\n"
+    "            output not writable, 2 unexpected error.\n" };
 
   class UsageException final : public std::runtime_error
   {
@@ -242,6 +254,69 @@ namespace
     return out.str();
   }
 
+  /** "PTS=3.0 BH=12.5" for one competitor. */
+  std::string describeScores(
+    const tiebreak::Result &result,
+    const tiebreak::CompetitorResult &competitor)
+  {
+    std::string text{ };
+    for (std::size_t i{ }; i < competitor.scores.size(); ++i)
+    {
+      text += (i == 0 ? "" : " ") + result.tiebreaks[i] + "="
+        + competitor.scores[i].toString();
+    }
+    return text;
+  }
+
+  /**
+   * The -c report, written to the error stream so the table on the output
+   * stays identical to Gacrux's. The file holds only the final ranking, so the
+   * check covers the last round (or the round given with -n).
+   *
+   * For an inconsistent file it names the first competitor (by the rank the
+   * file gives, then by start number) whose computed rank differs, with both
+   * ranks and the tie-break values the checker computed for that competitor.
+   */
+  std::string formatCheckReport(
+    const tiebreak::Result &result,
+    const std::string &fileName)
+  {
+    if (result.check)
+    {
+      return fileName
+        + ": CONSISTENT, the ranks in the file match the computed ranks.\n";
+    }
+    const tiebreak::CompetitorResult *first{ };
+    std::size_t differing{ };
+    for (const tiebreak::CompetitorResult &competitor : result.competitors)
+    {
+      if (competitor.rank == competitor.fileRank)
+      {
+        continue;
+      }
+      ++differing;
+      if (first == nullptr
+        || competitor.fileRank < first->fileRank
+        || (competitor.fileRank == first->fileRank
+          && competitor.cid < first->cid))
+      {
+        first = &competitor;
+      }
+    }
+    std::ostringstream out{ };
+    out << fileName << ": INCONSISTENT, " << differing
+      << " of " << result.competitors.size() << " ranks differ.";
+    if (first != nullptr)
+    {
+      out << " First difference: start no " << first->cid
+        << " has rank " << first->fileRank << " in the file and rank "
+        << first->rank << " computed (" << describeScores(result, *first)
+        << ").";
+    }
+    out << '\n';
+    return out.str();
+  }
+
   /**
    * @throws FileException if the output cannot be written.
    */
@@ -282,6 +357,10 @@ int main(const int argc, char *const argv[])
     const tiebreak::Result result{
       tiebreak::computeTiebreaks(tournament, arguments.options) };
     writeOutput(arguments.outputFile, formatResult(result, arguments));
+    if (arguments.options.check)
+    {
+      std::cerr << formatCheckReport(result, arguments.inputFile);
+    }
     return arguments.options.check && !result.check ? 1 : 0;
   }
   catch (const UsageException &exception)
