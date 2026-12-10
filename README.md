@@ -285,8 +285,21 @@ following (3.9.4: results "somewhat respect" it). The table itself is not read.
 The rank column of a generated file is the order of points and pairing number.
 With `TieBreaks` it is therefore not the order of the declared tie-breaks:
 `tiebreak -i <trf> -c` on such a file reports the players whose rank they
-change, and the table of the tool (without `-c`) gives the computed ranks.
-Writing the tie-break ranks into the generated file is story 2804.
+change. To get a file whose rank column follows the declared tie-breaks (7.2.4:
+the standings of a generated tournament must be correct), run the tie-break
+tool on it with `-w`:
+
+```bash
+boardembark-pairings --dutch -g tournament.cfg -o generated.trf -s 1
+boardembark-tiebreak -i generated.trf -w ranked.trf     # ranks of record 202
+boardembark-tiebreak -i ranked.trf -c                   # CONSISTENT
+```
+
+`ranked.trf` is `generated.trf` with the rank column (columns 86-89 of every
+player record) replaced; everything else is byte for byte the same, so the
+generator stays deterministic for a seed. `tests/selftest_random.py` does this
+for every tournament that declares tie-breaks and requires Gacrux and our `-c`
+to report the written file consistent (story 2804).
 
 ## Checker report and exit codes (`-c`)
 
@@ -363,6 +376,15 @@ for unrated players, `-n <round>` standings after that round, `-r` rows in
 rank order, `-d T|S|C|B` delimiter, `-o <file>` output. Output is the table
 `tiebreakchecker.py -d T` writes (`StartNo`, `Rank`, one column per
 descriptor; an empty value prints as `-0`).
+
+**Deliberate addition (Gacrux has no such option):** `-w <file>` also writes
+the input TRF to `<file>` with the rank column (columns 86-89) of every player
+record set to the computed rank (the tie-breaks of `-t`, else of record 202 or
+212, standings after `-n`); line endings and everything else are copied
+unchanged. Individual tournaments only (a team tournament exits 3). The written
+file passes `tiebreak -c` with the same tie-breaks, and Gacrux's
+`tiebreakchecker.py -c` reports `Check: True` on it
+(`tests/tiebreak_compare.py` checks both on every individual input).
 
 Exit codes: 0 success, 1 the `-c` check found a rank that differs from the file
 (**deliberate difference**: Gacrux exits 0 and reports this only in its JSON

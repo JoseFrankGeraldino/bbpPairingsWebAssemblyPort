@@ -6,8 +6,13 @@
  *
  * Command line (a subset of Gacrux's tiebreakchecker, same meaning):
  *   tiebreak -i <file> [-t <descriptor>...] [-c] [-p | -s] [-u <rating>]
- *            [-n <round>] [-r] [-d T|S|C|B] [-o <file>]
+ *            [-n <round>] [-r] [-d T|S|C|B] [-o <file>] [-w <file>]
  * Output is the tab-separated table tiebreakchecker writes with -d T.
+ *
+ * With -w <file> the input TRF is also written to <file> with the rank column
+ * of every player record (001) replaced by the computed rank, so a file whose
+ * ranks follow the declared tie-breaks passes -c (individual tournaments only;
+ * the rest of every line is copied unchanged). Gacrux has no such option.
  *
  * With -c a one-line report goes to the error stream: CONSISTENT, or
  * INCONSISTENT naming the first competitor whose rank differs and that
@@ -24,6 +29,7 @@
 #include <iostream>
 #include <iterator>
 #include <limits>
+#include <map>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -38,7 +44,8 @@ namespace
   const char *const USAGE{
     "Usage: tiebreak -i <file> [-t <descriptor>...] [-c] [-p | -s]\n"
     "                [-u <rating>] [-n <round>] [-r] [-d T|S|C|B]"
-    " [-o <file>]\n"
+    " [-o <file>] [-w <file>]\n"
+    "With -w the input is also written to <file> with the computed ranks.\n"
     "With -c the ranks in the file are checked and a one-line report goes to"
     " the error stream.\n"
     "Exit codes: 0 success (with -c: every rank matches), 1 -c found a rank"
@@ -68,6 +75,7 @@ namespace
     std::string inputFile{ };
     std::string outputFile{ "-" };
     std::string delimiter{ "\t" };
+    std::string rankedFile{ };
     bool rank{ };
     tiebreak::Options options{ };
   };
@@ -113,6 +121,10 @@ namespace
       else if (arg == "-o" || arg == "--output-file")
       {
         arguments.outputFile = value();
+      }
+      else if (arg == "-w" || arg == "--write-trf")
+      {
+        arguments.rankedFile = value();
       }
       else if (arg == "-t" || arg == "--tiebreak")
       {
@@ -254,6 +266,79 @@ namespace
     return out.str();
   }
 
+  /** Write the rank right-aligned into the rank column of a player record. */
+  void setRank(std::string &line, const int rank)
+  {
+    constexpr std::size_t RANK_BEGIN{ 85 };
+    constexpr std::size_t RANK_WIDTH{ 4 };
+    const std::string text{ std::to_string(rank) };
+    if (text.size() > RANK_WIDTH)
+    {
+      throw std::overflow_error("Rank " + text + " does not fit the file");
+    }
+    if (line.size() < RANK_BEGIN + RANK_WIDTH)
+    {
+      line.resize(RANK_BEGIN + RANK_WIDTH, ' ');
+    }
+    line.replace(
+      RANK_BEGIN,
+      RANK_WIDTH,
+      std::string(RANK_WIDTH - text.size(), ' ') + text);
+  }
+
+  /**
+   * The input with the rank column (columns 86-89) of every player record
+   * (001) set to the computed rank. Line endings and everything else are
+   * kept as read.
+   *
+   * @throws tiebreak::InvalidRequestException for a team tournament.
+   */
+  std::string withComputedRanks(
+    const std::string &contents,
+    const tiebreak::Tournament &tournament,
+    const tiebreak::Result &result)
+  {
+    if (tournament.teamTournament)
+    {
+      throw tiebreak::InvalidRequestException(
+        "Option -w supports individual tournaments only");
+    }
+    std::map<int, int> ranks{ };
+    for (const tiebreak::CompetitorResult &competitor : result.competitors)
+    {
+      ranks[competitor.cid] = competitor.rank;
+    }
+    std::string out{ };
+    std::size_t begin{ };
+    while (begin < contents.size())
+    {
+      // A line ends with \n, \r\n or a lone \r (the generator writes \r).
+      std::size_t end{ contents.find_first_of("\r\n", begin) };
+      if (end == std::string::npos)
+      {
+        end = contents.size();
+      }
+      std::size_t next{ end };
+      if (next < contents.size())
+      {
+        next += contents.compare(end, 2, "\r\n") == 0 ? 2 : 1;
+      }
+      std::string line{ contents.substr(begin, end - begin) };
+      if (line.compare(0, 3, "001") == 0 && line.size() > 8)
+      {
+        const auto found = ranks.find(std::stoi(line.substr(4, 4)));
+        if (found != ranks.end())
+        {
+          setRank(line, found->second);
+        }
+      }
+      out += line;
+      out += contents.substr(end, next - end);
+      begin = next;
+    }
+    return out;
+  }
+
   /** "PTS=3.0 BH=12.5" for one competitor. */
   std::string describeScores(
     const tiebreak::Result &result,
@@ -352,11 +437,17 @@ int main(const int argc, char *const argv[])
       return args.empty() ? 3 : 0;
     }
     const Arguments arguments{ parseArguments(args) };
-    const tiebreak::Tournament tournament{
-      tiebreak::readTrf(readInput(arguments.inputFile)) };
+    const std::string input{ readInput(arguments.inputFile) };
+    const tiebreak::Tournament tournament{ tiebreak::readTrf(input) };
     const tiebreak::Result result{
       tiebreak::computeTiebreaks(tournament, arguments.options) };
     writeOutput(arguments.outputFile, formatResult(result, arguments));
+    if (!arguments.rankedFile.empty())
+    {
+      writeOutput(
+        arguments.rankedFile,
+        withComputedRanks(input, tournament, result));
+    }
     if (arguments.options.check)
     {
       std::cerr << formatCheckReport(result, arguments.inputFile);

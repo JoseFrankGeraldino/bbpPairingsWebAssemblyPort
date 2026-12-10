@@ -311,6 +311,55 @@ def compare(
     )
 
 
+def mask_ranks(trf: bytes) -> bytes:
+    """The file with the rank column (86-89) of every 001 record blanked."""
+    lines = trf.replace(b"\r\n", b"\n").replace(b"\r", b"\n").split(b"\n")
+    return b"\n".join(
+        line[:85] + b"    " + line[89:] if line.startswith(b"001") else line
+        for line in lines
+    )
+
+
+def compare_written(
+    case: Case, tool: Path, gacrux: Path
+) -> tuple[Optional[str], bool]:
+    """Check the -w option: the file with computed ranks passes -c.
+
+    The tool writes the input with the ranks of the typical tie-break order
+    (-t TYPICAL -w); Gacrux, the reference, must then report Check: True on
+    the written file with the same tie-breaks, so must our -c, and nothing but
+    the rank column may differ from the input. The second value says whether
+    the written ranks differ from the ranks in the input (so the run proves
+    something). Inputs Gacrux cannot compute have nothing to write.
+    """
+    with tempfile.TemporaryDirectory(prefix="tbw-") as directory:
+        work = Path(directory)
+        (work / "input.trf").write_bytes(case.trf)
+        args = ["-t", *TYPICAL]
+        gacrux_cmd = [sys.executable, str(gacrux / "tiebreakchecker.py"), "-dT"]
+        if run([*gacrux_cmd, "-i", "input.trf", *args], work)[0] != 0:
+            return None, False
+        written = run(
+            [str(tool), "-i", "input.trf", "-w", "ranked.trf", *args], work
+        )
+        if written[0] != 0:
+            return "-w exit %d: %s" % (written[0], written[2].decode("latin-1")), False
+        ranked = (work / "ranked.trf").read_bytes()
+        reference = run([*gacrux_cmd, "-i", "ranked.trf", "-c", *args], work)
+        if b"Check: True" not in reference[1]:
+            return "Gacrux does not report Check: True on the written file\n" + (
+                reference[1].decode("latin-1")[-1500:]
+            ), False
+        ours = run([str(tool), "-i", "ranked.trf", "-c", *args], work)
+        if ours[0] != 0:
+            return "our -c on the written file exit %d: %s" % (
+                ours[0], ours[2].decode("latin-1")
+            ), False
+        if mask_ranks(ranked) != mask_ranks(case.trf):
+            return "the written file differs outside the rank column", False
+    return None, ranked != case.trf
+
+
 SIMPLE_TRF = (
     b"012 Error case tournament\n"
     b"001    1      Alpha, A                          2100                             1.0    1     2 w 1  \n"
@@ -510,6 +559,19 @@ def error_cases() -> list[ErrorCase]:
             SIMPLE_TRF, 0, "input.trf: CONSISTENT", stdout="Check: True",
         ),
         ErrorCase(
+            "write-trf-missing-value", ["-i", "input.trf", "-w"], SIMPLE_TRF, 3,
+            "Option -w needs a value",
+        ),
+        ErrorCase(
+            "write-trf-unwritable",
+            ["-i", "input.trf", "-w", "no-such-dir/out.trf"],
+            SIMPLE_TRF, 5, "Error writing file",
+        ),
+        ErrorCase(
+            "write-trf-team", ["-i", "input.trf", "-w", "out.trf"],
+            small_team_trf(), 3, "individual tournaments only",
+        ),
+        ErrorCase(
             "stdin-and-delimiters", ["-i", "-", "-d", "S", "-o", "out.txt"],
             SIMPLE_TRF, 0, "",
         ),
@@ -581,6 +643,17 @@ def main() -> int:
         results = list(
             pool.map(lambda job: (job, compare(job[0], job[1], tool, gacrux)), jobs)
         )
+    written = [
+        (case, compare_written(case, tool, gacrux))
+        for case in cases
+        if not case.team
+    ]
+    changed = sum(1 for _, (_, differs) in written if differs)
+    for case, (error, _) in written:
+        if error:
+            failures.append((case.name + " [write-ranks]", error))
+    if written and changed == 0:
+        failures.append(("write-ranks", "no input had ranks that -w changes"))
     defects = []
     for (case, variant), error in results:
         if error == KNOWN_DEFECT:
@@ -597,10 +670,10 @@ def main() -> int:
     print(
         "tie-break comparison: %d individual inputs x %d variants, %d team"
         " inputs x %d variants, %d error cases, %d known reference defects,"
-        " %d failed"
+        " %d files with written ranks (%d changed), %d failed"
         % (len(cases) - team_cases, len(VARIANTS), team_cases,
            len(TEAM_VARIANTS), len(error_cases()), len(defects),
-           len(failures))
+           len(written), changed, len(failures))
     )
     return 1 if failures else 0 if total else 2
 

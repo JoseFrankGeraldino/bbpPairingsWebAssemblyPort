@@ -20,7 +20,12 @@ on our own tools before any application, with our random tournament generator
   tie-breaks  our tie-break tool against FIDE's Gacrux (the reference, pinned
               commit): the full individual list of the TRF-26 "Mandatory
               Tie-Breaks", the same for the previous round, and a typical
-              order with the standing check (-c)
+              order with the standing check (-c); for the tournaments that
+              declare tie-breaks (generator key TieBreaks, record 202) the
+              tie-break tool also writes the file with the computed ranks
+              (-w), and Gacrux and our -c must both report that file
+              consistent (TEC 3.9.4: the standings of generated tournaments
+              must be correct)
 
 It also proves the pairing check can fail: a share of the tournaments get a
 last-round pairing swapped (two drawn games, both with the same colours) and
@@ -73,6 +78,19 @@ VERDICT_ONLY = ("shipped",)
 # Tie-break variants run on every tournament (see tiebreak_compare.VARIANTS).
 TIEBREAK_VARIANTS = ("mandatory", "intermediate", "check")
 
+# Declared tie-break orders the generator draws from (record 202, after PTS).
+DECLARED_TIEBREAKS = (
+    "PTS BH/C1 BH SB",
+    "PTS BH SB",
+    "PTS DE",
+    "PTS WIN BPG",
+    "PTS SB BH/C1",
+    "PTS KS ARO",
+    "PTS BH/M1 AOB",
+    "PTS TPR PTP",
+    "PTS ARO/C1 BH",
+)
+
 
 def parameters(index: int) -> tuple[str, int]:
     """The generator configuration text and the seed of tournament `index`.
@@ -106,6 +124,9 @@ def parameters(index: int) -> tuple[str, int]:
         lines += ["HighestRating=%d" % high, "LowestRating=%d" % low]
     if rng.random() < 0.2:
         lines += ["PointsForWin=3", "PointsForDraw=1"]
+    # Drawn last, so the tournaments above stay what earlier runs generated.
+    if rng.random() < 0.5:
+        lines.append("TieBreaks=" + rng.choice(DECLARED_TIEBREAKS))
     return "\n".join(lines) + "\n", index
 
 
@@ -241,9 +262,46 @@ def run_index(index: int, context: dict) -> dict:
                 result.setdefault("known_reference_defects", []).append(name)
             elif message is not None:
                 result["issues"].append(("candidate engine", "tie-break %s differs from Gacrux: %s" % (name, message)))
+        if "TieBreaks=" in config:
+            result["declared"] = True
+            issue = check_declared_ranks(
+                work, Path(context["tool"]), Path(context["gacrux"])
+            )
+            if issue == tbc.KNOWN_DEFECT:
+                result.setdefault("known_reference_defects", []).append("declared")
+            elif issue:
+                result["issues"].append(("candidate engine", issue))
         if result["issues"]:
             keep(context, index, work / "gen.trf", result)
     return result
+
+
+def check_declared_ranks(work: Path, tool: Path, gacrux: Path) -> Optional[str]:
+    """Write the ranks of the declared tie-breaks and check the file (7.2.4).
+
+    `tiebreak -w` writes gen.trf with the ranks of its record 202. Gacrux
+    (the reference) and our -c must then report the written file consistent.
+    When Gacrux cannot compute the declared tie-breaks, ours must refuse them.
+    """
+    gacrux_cmd = [sys.executable, str(gacrux / "tiebreakchecker.py"), "-dT"]
+    reference = run([*gacrux_cmd, "-i", "gen.trf"], work)
+    written = run([str(tool), "-i", "gen.trf", "-w", "ranked.trf"], work)
+    if reference[0] != 0:
+        if reference[1].startswith(tbc.REFERENCE_PROGRAM_ERROR) and written[0] == 3:
+            return tbc.KNOWN_DEFECT
+        return "Gacrux exit %d on the declared tie-breaks, ours %d" % (
+            reference[0], written[0])
+    if written[0] != 0:
+        return "tiebreak -w exit %d: %s" % (written[0], written[2][:400].decode("latin-1"))
+    checked = run([*gacrux_cmd, "-i", "ranked.trf", "-c"], work)
+    if b"Check: True" not in checked[1]:
+        return "Gacrux does not report the written ranks consistent:\n" + (
+            checked[1][-600:].decode("latin-1"))
+    ours = run([str(tool), "-i", "ranked.trf", "-c"], work)
+    if ours[0] != 0:
+        return "our -c does not report the written ranks consistent: " + (
+            ours[2][:400].decode("latin-1"))
+    return None
 
 
 def keep(context: dict, index: int, path: Path, result: dict) -> None:
@@ -300,6 +358,7 @@ def main() -> int:
             totals["generated-" + result["generated"]] += 1
             if "mutation" in result:
                 totals["mutation-" + result["mutation"]] += 1
+            totals["declared-tie-breaks"] += 1 if result.get("declared") else 0
             totals["known-reference-defects"] += len(result.get("known_reference_defects", []))
             if result["issues"]:
                 issues.append(result)
@@ -317,6 +376,8 @@ def main() -> int:
         "generator reached a position with no valid pairing (not a discrepancy): %d"
         % totals["generated-no-valid-pairing"],
         "generator failed otherwise: %d" % totals["generated-failed"],
+        "declared tie-breaks, ranks written and checked against Gacrux: %d"
+        % totals["declared-tie-breaks"],
         "swapped last round: detected %d, missed %d, not applicable %d"
         % (totals["mutation-detected"], totals["mutation-missed"], totals["mutation-skipped"]),
         "Gacrux defects met (both sides refuse alike): %d" % totals["known-reference-defects"],
@@ -334,7 +395,7 @@ def main() -> int:
     (args.report / "report.json").write_text(
         json.dumps({"totals": dict(totals), "classes": dict(classes), "issues": issues}, indent=1, sort_keys=True) + "\n"
     )
-    print("\n".join(lines[:12]))
+    print("\n".join(lines[:13]))
     return 1 if issues else 0
 
 
