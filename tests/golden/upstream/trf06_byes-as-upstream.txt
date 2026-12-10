@@ -1,0 +1,18 @@
+=== step 1: --dutch trf06_byes.input -c
+exit: 0
+--- stdout
+trf06_byes: Round #1
+  Result: consistent
+trf06_byes: Round #2
+  Result: consistent
+trf06_byes: Round #3
+  Result: consistent
+trf06_byes: Round #4
+  Result: consistent
+trf06_byes: Round #5
+  Result: consistent
+trf06_byes: CONSISTENT, 5 of 5 rounds match the checker.
+
+
+--- stderr
+

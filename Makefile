@@ -114,7 +114,7 @@ LIMITS_VARS := engine_comparison=no optimize=no \
 	max_players=40 max_points=99 max_rating=255 max_rounds=9
 
 .PHONY: native native-limits tools tiebreak gacrux test test-engine \
-	test-tiebreak selftest coverage coverage-build coverage-run coverage-report dist \
+	test-tiebreak test-formats selftest coverage coverage-build coverage-run coverage-report dist \
 	golden-record clean check-submodule wasm wasm-toolchain wasm-node \
 	wasm-limits wasm-tools wasm-tiebreak wasm-web test-wasm \
 	test-wasm-engine test-wasm-tiebreak test-wasm-bridge dist-wasm \
@@ -219,7 +219,7 @@ ifeq ($(TIEBREAK),$(TIEBREAK_BIN))
 TIEBREAK_TEST_DEPS += tiebreak
 endif
 
-test: test-engine test-tiebreak
+test: test-engine test-tiebreak test-formats
 
 test-engine: $(TEST_DEPS)
 	$(PYTHON) tests/run_tests.py --engine $(ENGINE) \
@@ -229,6 +229,11 @@ test-tiebreak: $(TIEBREAK_TEST_DEPS)
 	$(PYTHON) tests/tiebreak_compare.py --tool $(TIEBREAK) \
 		--gacrux $(GACRUX_DIR)/gacrux --engine $(ENGINE) \
 		--count $(BBP_TIEBREAK_COUNT)
+
+# The same tournament in TRF26, TRF16 and TRF06 gives the same pairings report
+# and standings (TEC Manual 3.9.4, story 2790).
+test-formats: $(TEST_DEPS) $(if $(filter $(TIEBREAK),$(TIEBREAK_BIN)),tiebreak)
+	$(PYTHON) tests/trf_formats.py --engine $(ENGINE) --tool $(TIEBREAK)
 
 # TEC Manual 3.9.4 self-test: random tournaments through every pairing checker
 # and against Gacrux (tests/selftest_random.py). SELFTEST_COUNT=50000 is the
@@ -272,6 +277,8 @@ coverage-run: coverage-build gacrux
 	$(PYTHON) tests/tiebreak_compare.py --tool $(COVERAGE_TIEBREAK_BIN) \
 		--gacrux $(GACRUX_DIR)/gacrux --engine $(COVERAGE_BIN) \
 		--count $(BBP_TIEBREAK_COVERAGE_COUNT)
+	$(PYTHON) tests/trf_formats.py --engine $(COVERAGE_BIN) \
+		--tool $(COVERAGE_TIEBREAK_BIN)
 
 # Report and gate only. Fails when no coverage data exists (e.g. after deleting
 # the .gcda files) or when line coverage is below COVERAGE_MIN_LINES (engine)
@@ -521,6 +528,8 @@ test-package: package native-limits tools gacrux wasm-node
 	$(PYTHON) tests/tiebreak_compare.py --tool $(PACKAGED_NATIVE)/tiebreak \
 		--gacrux $(GACRUX_DIR)/gacrux --engine $(PACKAGED_NATIVE)/bbpPairings \
 		--count $(BBP_TIEBREAK_COUNT)
+	$(PYTHON) tests/trf_formats.py --engine $(PACKAGED_NATIVE)/bbpPairings \
+		--tool $(PACKAGED_NATIVE)/tiebreak
 	$(WASM_ENV) node tests/bridge/bridge_test.ts --modules $(PACKAGED_WASM) \
 		--bridge $(PACKAGED_WASM) --engine $(PACKAGED_NATIVE)/bbpPairings \
 		--wasm-engine $(WASM_BIN) --tiebreak $(PACKAGED_NATIVE)/tiebreak

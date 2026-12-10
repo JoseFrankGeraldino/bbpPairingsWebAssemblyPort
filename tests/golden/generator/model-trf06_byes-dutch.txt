@@ -1,0 +1,26 @@
+=== step 1: --dutch trf06_byes.input -g -o gen.trf -s 7
+exit: 0
+--- stdout
+
+--- stderr
+
+=== step 2: --dutch gen.trf -c
+exit: 0
+--- stdout
+gen: Round #1
+  Result: consistent
+gen: Round #2
+  Result: consistent
+gen: Round #3
+  Result: consistent
+gen: Round #4
+  Result: consistent
+gen: Round #5
+  Result: consistent
+gen: CONSISTENT, 5 of 5 rounds match the checker.
+
+
+--- stderr
+
+--- file gen.trf
+012 AutoTest Tournament 7### 012 AutoTest Tournament 11001    1      Test0001 Player0001               2653                             4.0    1     4 w +     6 w 1     2 b +     7 b -     7 b +001    2      Test0002 Player0002               2579                             3.5    2     5 b =     7 w 1     1 w -     3 b 1  0000 - U001    3      Test0003 Player0003               2566                             2.0    6     6 w -     4 w -  0000 - U     2 w 0     6 b +001    4      Test0004 Player0004               2213                             3.0    3     1 b -     3 b +     7 b -     6 w 1     5 b 1001    5      Test0005 Player0005               2114                             2.5    5     2 w =  0000 - Z     6 b 1  0000 - U     4 w 0001    6      Test0006 Player0006               1905                             1.0    7     3 b +     1 b 0     5 w 0     4 b 0     3 w -001    7      Test0007 Player0007               1892                             3.0    4  0000 - U     2 b 0     4 w +     1 w +     1 w -142 5

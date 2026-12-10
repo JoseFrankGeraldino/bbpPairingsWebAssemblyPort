@@ -336,6 +336,19 @@ port keeps Gacrux's function names (`tiebreak/tiebreak.cpp` reads side by
 side with `gacrux/tiebreak.py`) and Python's decimal arithmetic
 (`tiebreak/decimal.h`), so values print exactly as Gacrux prints them.
 
+### TRF formats read (TEC Manual 3.9.4)
+
+Both checkers (`bbpPairings --dutch|--burstein <file> -c` and `tiebreak -c`)
+read TRF-2026, TRF16 and TRF06. TRF06 (2006) has the same player line as
+TRF16 and results `1 = 0 + -` only; a bye is the opponent `0000` with the
+result of a game. Since the checkers need to know the kind of a bye, a TRF06
+bye with result `1` is read as a pairing-allocated bye (U), `=` as a
+half-point bye (H) and `0` as a zero-point bye (Z); the format cannot say
+more (no full-point or forfeit byes). `tests/trf_formats.py` (`make
+test-formats`) runs the same 7-player tournament in the three formats
+(`tests/fixtures/formats`) and requires the same pairing report and the same
+standings.
+
 ```bash
 build/native/tiebreak -i tournament.trf                 # rank order of record 202/212
 build/native/tiebreak -i tournament.trf -t PTS DE BH/C1 BH SB
